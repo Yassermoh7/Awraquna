@@ -13,6 +13,7 @@ import { getPlusCopy } from '@/content/plus';
 import { commerce } from '@/lib/commerce';
 import { alternates, localePath } from '@/lib/i18n';
 import { site, whatsappLink } from '@/lib/site';
+import { Rich } from '@/components/plus/Rich';
 
 /** Refresh catalogue data from Odoo every 5 minutes (new products appear without a rebuild). */
 export const revalidate = 300;
@@ -138,7 +139,7 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/shop/[s
       {related.length > 0 && (
         <section className={shop.related} aria-labelledby="related-title">
           <div className={ui.container}>
-            <h2 id="related-title" data-reveal>{t.product.related}</h2>
+            <h2 id="related-title" data-reveal><Rich text={t.product.related} /></h2>
             <div className={shop.grid}>
               {related.map((r, i) => <ProductCard key={r.id} product={r} categories={categories} lang={lang} reveal={i % 4} />)}
             </div>

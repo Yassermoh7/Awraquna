@@ -215,13 +215,13 @@ const en = {
     },
     best: {
       eyebrow: 'Best sellers',
-      title: 'Most ordered by businesses like yours',
+      title: 'Most ordered by *businesses like yours*',
       tabsLabel: 'Industry',
       browse: 'Browse the full catalogue',
     },
     order: {
       eyebrow: 'Ordering for businesses',
-      title: 'Ordering is simple — and reordering is simpler',
+      title: 'Ordering is simple — *and reordering is simpler*',
       text: 'Build your order list here, then send it on WhatsApp or as a quotation request. Our team confirms price, stock and delivery.',
       steps: [
         { title: 'Choose your products', text: 'Search by size or browse by industry. Not sure what fits your printer? Our team will confirm the right size and core.' },
@@ -235,7 +235,7 @@ const en = {
     },
     why: {
       eyebrow: 'Why Awraquna',
-      title: 'Why businesses choose Awraquna',
+      title: 'Why businesses choose *Awraquna*',
       text: 'For more than 15 years we have kept cash registers running and supply chains organized.',
       items: [
         { title: 'Ready stock', text: 'Consistent availability for recurring purchases.' },
@@ -244,7 +244,7 @@ const en = {
         { title: 'Local support', text: 'Serving businesses across Saudi Arabia.' },
       ],
     },
-    clients: { title: 'Trusted by businesses across Saudi Arabia' },
+    clients: { title: 'Trusted by businesses *across Saudi Arabia*' },
     sister: {
       tag: 'From the Awraquna family',
       title: 'Protecting your brand? Meet Awraquna Legal Services.',
@@ -271,7 +271,7 @@ const en = {
   } as Record<string, { blurb: string; meta: string; intro: string }>,
 
   shop: {
-    title: 'All products',
+    title: 'All *products*',
     intro: 'Filter by product type, industry or width — or search by size, e.g. “80×80”.',
     searchLabel: 'Search products',
     searchPlaceholder: 'Search by name, code or size',
@@ -313,7 +313,7 @@ const en = {
     orderWhatsapp: 'Order this on WhatsApp',
     whatsappMessage: (sku: string, name: string, qty: string) => `Hello Awraquna, I would like to order:\n${sku} — ${name} — ${qty}`,
     priceNote: 'Price on request — our team confirms price, stock and delivery when you send your list.',
-    related: 'Related products',
+    related: 'Related *products*',
     gallery: 'Product images',
     showImage: (n: number) => `Show image ${n}`,
     help: 'Not sure this fits your printer? Send us your printer model on WhatsApp and we will confirm.',
@@ -348,7 +348,7 @@ const en = {
   },
 
   cart: {
-    title: 'Your order list',
+    title: 'Your *order list*',
     intro: 'Build your list, then send it to our team on WhatsApp or as a quotation request. We confirm price, stock, delivery and payment with you — nothing is charged online.',
     emptyTitle: 'Your order list is empty',
     emptyText: 'Browse the catalogue and add the products you need. Your list is saved on this device.',
@@ -417,42 +417,35 @@ const en = {
 
   about: {
     eyebrow: 'About Awraquna',
-    title: 'Reliable printing supplies designed for daily operations',
+    title: 'Reliable printing supplies *designed for daily operations*',
     lead: 'We support businesses across Saudi Arabia with consistent thermal and labeling supplies — selected, standardized and prepared for real operational environments.',
     contactSales: 'Contact sales',
     shop: 'Shop products',
     highlights: ['15+ years serving KSA', 'Standardized specs', 'Fit & compatibility', 'Recurring supply'],
-    storyTitle: 'Our story',
+    storyTitle: 'Our *story*',
     storyText: 'Awraquna was built around practical operations — helping teams avoid downtime, reduce guesswork and standardize restocking.',
     story: [
       { title: 'Why we started', text: 'We started to help businesses avoid downtime caused by mismatched rolls, unclear specs and inconsistent restocking.' },
       { title: 'Built around real operations', text: 'From checkout counters to warehouses, performance depends on usage, printer type and handling conditions.' },
       { title: 'Today: a partner for recurring supply', text: 'We support procurement teams with standardized specs, repeatable reordering and practical guidance for scaling operations.' },
     ],
-    differentTitle: 'What makes us different',
-    differentText: 'Consistency, clarity and support — built for business applications across Saudi Arabia.',
+    differentTitle: 'What makes us *different*',
+    differentText: 'Consistency, clarity and support — built for business applications across Saudi Arabia. We deliver reliable supply, consistent specifications and responsive, business-friendly service that keeps your operations running.',
     different: [
-      { title: 'Supply reliability', text: 'Stocked and prepared to support recurring demand with stable, repeatable specs.', points: ['Predictable restocking workflows', 'Clear SKUs and specs for reorders'] },
-      { title: 'Spec consistency', text: 'Standardized sizes and materials — checked for performance and fit.', points: ['Print performance checks', 'Adhesive and material alignment', 'Handling-condition guidance'] },
-      { title: 'Business-friendly service', text: 'Clear communication, compatibility guidance and support that simplifies reordering.', points: ['Practical recommendations', 'Procurement-friendly coordination'] },
+      { title: 'Supply reliability', text: 'Dependable availability and on-time delivery to keep your production on schedule.' },
+      { title: 'Spec consistency', text: 'Uniform, high-quality specifications across batches for stable printing and performance.' },
+      { title: 'Business-friendly service', text: 'Responsive support, clear communication and flexible options tailored to your business needs.' },
     ],
-    qualityTitle: 'Quality & compliance',
-    qualityText: 'How we keep specs consistent and suitable for real usage conditions.',
-    quality: [
-      'Multiple material options based on usage and handling',
-      'Storage and handling practices to protect consistency',
-      'Print checks for legibility and stable output',
-      'Adhesive performance alignment (where applicable)',
-      'Standardized SKUs and specs to reduce variance in reorders',
-    ],
-    howTitle: 'How we work',
-    howText: 'Guidance that is easy to apply — from first selection to repeat orders.',
+    differentImageAlt: 'An Awraquna Plus truck being loaded with cartons by forklift while a customer checks the order',
+    howTitle: 'How *we work*',
+    howText: 'A simple, clear process — from first selection to repeat orders.',
     how: [
-      { title: 'Printer compatibility checks', text: 'We confirm sizing and system fit so feeding and output are stable.' },
-      { title: 'Material & adhesive matching', text: 'We choose materials based on storage, handling and real usage conditions.' },
-      { title: 'Repeatable reordering support', text: 'Standardized specs simplify procurement and scaling across branches.' },
-      { title: 'Clear expectations', text: 'Simple communication and options designed for operations teams.' },
+      { title: 'Printer compatibility checks', text: 'We confirm sizing and system fit with your printers so feeding and output are stable.' },
+      { title: 'Material & adhesive matching', text: 'We choose the right materials based on your storage, handling and real usage conditions.' },
+      { title: 'Repeatable reordering support', text: 'Standardized specifications simplify procurement and ensure consistent quality across branches.' },
+      { title: 'Clear expectations', text: 'Straightforward communication and defined options, so your operations teams know exactly what to expect.' },
     ],
+    howImageAlt: 'A specification checklist for a label roll marked approved, next to label rolls and binders',
     serveEyebrow: 'Where we serve',
     serveTitleA: 'Serving businesses across the ',
     serveTitleEm: 'Kingdom',
@@ -471,7 +464,7 @@ const en = {
 
   contact: {
     eyebrow: 'Contact',
-    title: 'Talk to the Awraquna Plus team',
+    title: 'Talk to the *Awraquna Plus team*',
     lead: 'We usually reply within one working day — fastest on WhatsApp.',
     whatsapp: 'WhatsApp',
     whatsappCta: 'Chat on WhatsApp',
@@ -513,13 +506,13 @@ const en = {
 
   blog: {
     eyebrow: 'News',
-    title: 'News and updates',
+    title: 'News *and updates*',
     lead: 'Updates on stock, delivery and operations.',
     readTime: '3 min read',
     update: 'Update',
     readMore: 'Read update',
     by: 'Awraquna team',
-    readNext: 'Read next',
+    readNext: 'Read *next*',
     share: 'Share',
     allNews: 'All news',
     ctaTitle: 'Questions about stock or delivery?',
@@ -556,7 +549,7 @@ const en = {
       ] as ArticleSection[],
       },
     ],
-    quickTitle: 'Quick updates',
+    quickTitle: 'Quick *updates*',
     quickText: 'Short notes on availability and small operational changes.',
     quick: [
       { title: 'Specs refreshed', text: 'Updated common roll sizes and label materials.' },
@@ -567,7 +560,7 @@ const en = {
 
   jobs: {
     eyebrow: 'Careers',
-    title: 'Work with Awraquna',
+    title: 'Work with *Awraquna*',
     lead: 'There are no open roles listed right now, but we are always glad to hear from people who want to help businesses run smoothly — in sales, operations, logistics and customer support.',
     howTitle: 'How to apply',
     howText: 'Send your CV and a short note about the role you are interested in to',
@@ -575,7 +568,7 @@ const en = {
   },
 
   privacy: {
-    title: 'Privacy policy',
+    title: 'Privacy *policy*',
     draft: 'Draft — to be reviewed by counsel before publication.',
     updated: 'Last updated: 2026',
     sections: [
@@ -589,7 +582,7 @@ const en = {
   },
 
   terms: {
-    title: 'Terms of use and sale',
+    title: 'Terms of use *and sale*',
     draft: 'Draft — to be reviewed by counsel before publication.',
     updated: 'Last updated: 2026',
     sections: [
@@ -755,13 +748,13 @@ const ar: PlusCopy = {
     },
     best: {
       eyebrow: 'الأكثر مبيعًا',
-      title: 'الأكثر طلبًا من شركات مثل شركتك',
+      title: 'الأكثر طلبًا من *شركات مثل شركتك*',
       tabsLabel: 'القطاع',
       browse: 'تصفّح الكتالوج الكامل',
     },
     order: {
       eyebrow: 'الطلب للشركات',
-      title: 'الطلب سهل — وإعادة الطلب أسهل',
+      title: 'الطلب سهل — *وإعادة الطلب أسهل*',
       text: 'كوّن قائمة طلبك هنا، ثم أرسلها عبر واتساب أو كطلب عرض سعر. ويؤكد فريقنا السعر والتوفر والتوصيل.',
       steps: [
         { title: 'اختر منتجاتك', text: 'ابحث بالمقاس أو تصفّح حسب القطاع. لست متأكدًا مما يناسب طابعتك؟ سيؤكد فريقنا المقاس وقطر اللب المناسبين.' },
@@ -775,7 +768,7 @@ const ar: PlusCopy = {
     },
     why: {
       eyebrow: 'لماذا أوراقنا',
-      title: 'لماذا تختار الشركات أوراقنا',
+      title: 'لماذا تختار الشركات *أوراقنا*',
       text: 'منذ أكثر من 15 عامًا ونحن نُبقي أجهزة الكاشير تعمل وسلاسل الإمداد منظّمة.',
       items: [
         { title: 'مخزون جاهز', text: 'توفّر ثابت للمشتريات المتكررة.' },
@@ -784,7 +777,7 @@ const ar: PlusCopy = {
         { title: 'دعم محلي', text: 'نخدم الشركات في جميع أنحاء المملكة.' },
       ],
     },
-    clients: { title: 'موضع ثقة الشركات في جميع أنحاء المملكة' },
+    clients: { title: 'موضع ثقة الشركات *في جميع أنحاء المملكة*' },
     sister: {
       tag: 'من عائلة أوراقنا',
       title: 'تريد حماية علامتك التجارية؟ تعرّف على أوراقنا للخدمات القانونية.',
@@ -809,7 +802,7 @@ const ar: PlusCopy = {
   },
 
   shop: {
-    title: 'جميع المنتجات',
+    title: 'جميع *المنتجات*',
     intro: 'صفِّ حسب نوع المنتج أو القطاع أو العرض — أو ابحث بالمقاس، مثل «80×80».',
     searchLabel: 'ابحث عن المنتجات',
     searchPlaceholder: 'ابحث بالاسم أو الرمز أو المقاس',
@@ -851,7 +844,7 @@ const ar: PlusCopy = {
     orderWhatsapp: 'اطلب هذا المنتج عبر واتساب',
     whatsappMessage: (sku: string, name: string, qty: string) => `مرحبًا أوراقنا، أرغب في طلب:\n${sku} — ${name} — ${qty}`,
     priceNote: 'السعر عند الطلب — يؤكد فريقنا السعر والتوفر والتوصيل عند إرسال قائمتك.',
-    related: 'منتجات ذات صلة',
+    related: 'منتجات *ذات صلة*',
     gallery: 'صور المنتج',
     showImage: (n: number) => `عرض الصورة ${n}`,
     help: 'لست متأكدًا من ملاءمته لطابعتك؟ أرسل لنا طراز الطابعة عبر واتساب وسنؤكد لك.',
@@ -886,7 +879,7 @@ const ar: PlusCopy = {
   },
 
   cart: {
-    title: 'قائمة طلبك',
+    title: 'قائمة *طلبك*',
     intro: 'كوّن قائمتك، ثم أرسلها إلى فريقنا عبر واتساب أو كطلب عرض سعر. نؤكد معك السعر والتوفر والتوصيل والدفع — لا يتم خصم أي مبلغ عبر الإنترنت.',
     emptyTitle: 'قائمة طلبك فارغة',
     emptyText: 'تصفّح الكتالوج وأضف المنتجات التي تحتاجها. تُحفظ قائمتك على هذا الجهاز.',
@@ -955,42 +948,35 @@ const ar: PlusCopy = {
 
   about: {
     eyebrow: 'عن أوراقنا',
-    title: 'مستلزمات طباعة موثوقة مصممة للعمليات اليومية',
+    title: 'مستلزمات طباعة موثوقة *مصممة للعمليات اليومية*',
     lead: 'ندعم الشركات في جميع أنحاء المملكة بمستلزمات طباعة حرارية وملصقات ثابتة الجودة — مختارة وموحّدة المواصفات ومهيأة لبيئات التشغيل الفعلية.',
     contactSales: 'تواصل مع المبيعات',
     shop: 'تسوّق المنتجات',
     highlights: ['أكثر من 15 عامًا في المملكة', 'مواصفات موحّدة', 'الملاءمة والتوافق', 'توريد متكرر'],
-    storyTitle: 'قصتنا',
+    storyTitle: '*قصتنا*',
     storyText: 'بُنيت أوراقنا حول العمليات العملية — لمساعدة الفرق على تجنّب التوقف، وتقليل التخمين، وتوحيد إعادة التخزين.',
     story: [
       { title: 'لماذا بدأنا', text: 'بدأنا لمساعدة الشركات على تجنّب التوقف الناتج عن رولات غير مناسبة ومواصفات غير واضحة وإعادة تخزين غير منتظمة.' },
       { title: 'مبنية حول العمليات الفعلية', text: 'من منضدة الدفع إلى المستودع، يعتمد الأداء على طريقة الاستخدام ونوع الطابعة وظروف المناولة.' },
       { title: 'اليوم: شريك للتوريد المتكرر', text: 'ندعم فرق المشتريات بمواصفات موحّدة وإعادة طلب متكررة وإرشادات عملية لتوسيع العمليات.' },
     ],
-    differentTitle: 'ما يميّزنا',
-    differentText: 'الثبات والوضوح والدعم — مصممة لتطبيقات الأعمال في جميع أنحاء المملكة.',
+    differentTitle: 'ما *يميّزنا*',
+    differentText: 'الثبات والوضوح والدعم — مصممة لتطبيقات الأعمال في جميع أنحاء المملكة. نقدّم توريدًا موثوقًا ومواصفات ثابتة وخدمة سريعة الاستجابة تناسب الشركات وتحافظ على سير عملياتك.',
     different: [
-      { title: 'موثوقية التوريد', text: 'مخزون مُعدّ لتلبية الطلب المتكرر بمواصفات ثابتة قابلة للتكرار.', points: ['إعادة تخزين منتظمة يمكن التنبؤ بها', 'رموز ومواصفات واضحة لإعادة الطلب'] },
-      { title: 'ثبات المواصفات', text: 'مقاسات وخامات موحّدة — مفحوصة من حيث الأداء والملاءمة.', points: ['فحوصات أداء الطباعة', 'مواءمة اللاصق والخامة', 'إرشادات حسب ظروف المناولة'] },
-      { title: 'خدمة تناسب الشركات', text: 'تواصل واضح وإرشاد حول التوافق ودعم يبسّط إعادة الطلب.', points: ['توصيات عملية', 'تنسيق يناسب فرق المشتريات'] },
+      { title: 'موثوقية التوريد', text: 'توفر يمكن الاعتماد عليه وتوصيل في الموعد للحفاظ على جدول عملياتك.' },
+      { title: 'ثبات المواصفات', text: 'مواصفات موحّدة وعالية الجودة بين الدفعات لطباعة وأداء مستقرين.' },
+      { title: 'خدمة تناسب الشركات', text: 'دعم سريع وتواصل واضح وخيارات مرنة تناسب احتياجات أعمالك.' },
     ],
-    qualityTitle: 'الجودة والامتثال',
-    qualityText: 'كيف نحافظ على ثبات المواصفات وملاءمتها لظروف الاستخدام الفعلية.',
-    quality: [
-      'خيارات خامات متعددة حسب الاستخدام والمناولة',
-      'ممارسات تخزين ومناولة تحافظ على الثبات',
-      'فحوصات طباعة للوضوح وثبات المخرجات',
-      'مواءمة أداء اللاصق (حيثما ينطبق)',
-      'رموز ومواصفات موحّدة لتقليل التباين في إعادة الطلب',
-    ],
-    howTitle: 'كيف نعمل',
-    howText: 'إرشادات سهلة التطبيق — من الاختيار الأول إلى الطلبات المتكررة.',
+    differentImageAlt: 'شاحنة أوراقنا بلس يتم تحميلها بالكراتين بواسطة رافعة شوكية بينما يتحقق عميل من الطلب',
+    howTitle: 'كيف *نعمل*',
+    howText: 'خطوات بسيطة وواضحة — من الاختيار الأول إلى الطلبات المتكررة.',
     how: [
-      { title: 'فحص توافق الطابعة', text: 'نؤكد المقاس وملاءمة النظام لضمان تغذية ومخرجات مستقرة.' },
-      { title: 'مطابقة الخامة واللاصق', text: 'نختار الخامات حسب ظروف التخزين والمناولة والاستخدام الفعلي.' },
-      { title: 'دعم إعادة الطلب المتكرر', text: 'مواصفات موحّدة تبسّط المشتريات والتوسع عبر الفروع.' },
-      { title: 'توقعات واضحة', text: 'تواصل بسيط وخيارات مصممة لفرق التشغيل.' },
+      { title: 'فحص توافق الطابعة', text: 'نؤكد المقاس وملاءمة النظام مع طابعاتك لضمان تغذية ومخرجات مستقرة.' },
+      { title: 'مطابقة الخامة واللاصق', text: 'نختار الخامات المناسبة حسب ظروف التخزين والمناولة والاستخدام الفعلي لديك.' },
+      { title: 'دعم إعادة الطلب المتكرر', text: 'مواصفات موحّدة تبسّط المشتريات وتضمن جودة ثابتة في جميع الفروع.' },
+      { title: 'توقعات واضحة', text: 'تواصل مباشر وخيارات محددة، ليعرف فريق التشغيل لديك ما يمكن توقعه بالضبط.' },
     ],
+    howImageAlt: 'قائمة فحص مواصفات لرول ملصقات معتمدة بجانب رولات ملصقات وملفات',
     serveEyebrow: 'أين نخدم',
     serveTitleA: 'نخدم الشركات في جميع أنحاء ',
     serveTitleEm: 'المملكة',
@@ -1009,7 +995,7 @@ const ar: PlusCopy = {
 
   contact: {
     eyebrow: 'تواصل معنا',
-    title: 'تحدّث مع فريق أوراقنا بلس',
+    title: 'تحدّث مع *فريق أوراقنا بلس*',
     lead: 'نرد عادة خلال يوم عمل واحد — والأسرع عبر واتساب.',
     whatsapp: 'واتساب',
     whatsappCta: 'تحدّث عبر واتساب',
@@ -1051,13 +1037,13 @@ const ar: PlusCopy = {
 
   blog: {
     eyebrow: 'الأخبار',
-    title: 'الأخبار والمستجدات',
+    title: 'الأخبار *والمستجدات*',
     lead: 'مستجدات حول المخزون والتوصيل والعمليات.',
     readTime: 'قراءة في 3 دقائق',
     update: 'تحديث',
     readMore: 'اقرأ التحديث',
     by: 'فريق أوراقنا',
-    readNext: 'اقرأ أيضًا',
+    readNext: 'اقرأ *أيضًا*',
     share: 'مشاركة',
     allNews: 'كل الأخبار',
     ctaTitle: 'لديك سؤال عن المخزون أو التوصيل؟',
@@ -1093,7 +1079,7 @@ const ar: PlusCopy = {
       ],
       },
     ],
-    quickTitle: 'تحديثات سريعة',
+    quickTitle: 'تحديثات *سريعة*',
     quickText: 'ملاحظات قصيرة حول التوفر والتغييرات التشغيلية الصغيرة.',
     quick: [
       { title: 'تحديث المواصفات', text: 'حدّثنا مقاسات الرولات الشائعة وخامات الملصقات.' },
@@ -1104,7 +1090,7 @@ const ar: PlusCopy = {
 
   jobs: {
     eyebrow: 'الوظائف',
-    title: 'اعمل مع أوراقنا',
+    title: 'اعمل مع *أوراقنا*',
     lead: 'لا توجد وظائف شاغرة معلنة حاليًا، لكننا نرحب دائمًا بمن يرغب في مساعدة الشركات على العمل بسلاسة — في المبيعات والعمليات والخدمات اللوجستية وخدمة العملاء.',
     howTitle: 'طريقة التقديم',
     howText: 'أرسل سيرتك الذاتية ونبذة قصيرة عن الدور الذي يهمك إلى',
@@ -1112,7 +1098,7 @@ const ar: PlusCopy = {
   },
 
   privacy: {
-    title: 'سياسة الخصوصية',
+    title: 'سياسة *الخصوصية*',
     draft: 'مسودة — تخضع لمراجعة المستشار القانوني قبل النشر.',
     updated: 'آخر تحديث: 2026',
     sections: [
@@ -1126,7 +1112,7 @@ const ar: PlusCopy = {
   },
 
   terms: {
-    title: 'شروط الاستخدام والبيع',
+    title: 'شروط الاستخدام *والبيع*',
     draft: 'مسودة — تخضع لمراجعة المستشار القانوني قبل النشر.',
     updated: 'آخر تحديث: 2026',
     sections: [

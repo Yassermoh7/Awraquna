@@ -8,6 +8,7 @@ import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
 import { site } from '@/lib/site';
+import { Rich } from '@/components/plus/Rich';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/jobs'>): Promise<Metadata> {
   const lang = toLocale((await params).lang);
@@ -30,7 +31,7 @@ export default async function JobsPage({ params }: PageProps<'/[lang]/jobs'>) {
               <li aria-current="page">{j.eyebrow}</li>
             </ol>
           </nav>
-          <h1>{j.title}</h1>
+          <h1><Rich text={j.title} /></h1>
           <p>{j.lead}</p>
         </div>
       </section>

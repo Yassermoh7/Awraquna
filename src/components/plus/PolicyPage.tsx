@@ -4,6 +4,7 @@ import { localePath } from '@/lib/i18n';
 import { getPlusCopy } from '@/content/plus';
 import pages from './pages.module.css';
 import ui from './ui.module.css';
+import { Rich, plainText } from './Rich';
 
 /** Shared layout for the privacy policy and terms (draft copy, to be reviewed by counsel). */
 export default function PolicyPage({ lang, doc }: { lang: Locale; doc: 'privacy' | 'terms' }) {
@@ -17,15 +18,15 @@ export default function PolicyPage({ lang, doc }: { lang: Locale; doc: 'privacy'
           <nav className={ui.breadcrumbs} aria-label={t.common.breadcrumb}>
             <ol>
               <li><Link href={localePath(lang, '/plus')}>{t.common.home}</Link></li>
-              <li aria-current="page">{d.title}</li>
+              <li aria-current="page">{plainText(d.title)}</li>
             </ol>
           </nav>
-          <h1>{d.title}</h1>
+          <h1><Rich text={d.title} /></h1>
           <p>{d.updated}</p>
         </div>
       </section>
       <div className={`${ui.container} ${pages.body} ${pages.policy}`}>
-        <nav className={pages.toc} aria-label={d.title}>
+        <nav className={pages.toc} aria-label={plainText(d.title)}>
           <ol>
             {d.sections.map((s, i) => <li key={s.title}><a href={`#${id(i)}`}>{s.title}</a></li>)}
           </ol>

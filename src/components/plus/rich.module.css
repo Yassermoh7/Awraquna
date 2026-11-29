@@ -1,0 +1,2 @@
+.em { font-style: italic; color: var(--blue); }
+:global([dir='rtl']) .em { font-style: normal; }

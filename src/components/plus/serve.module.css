@@ -30,18 +30,19 @@
   border-radius: 14px; background: #fff; border: 1px solid #e1e9f2; box-shadow: 0 10px 30px -22px rgba(15, 42, 68, .35);
 }
 :global([dir='rtl']) .points li { padding: 14px 14px 14px 18px; }
-.tick { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-50); border: 1px solid var(--blue-100); color: var(--blue-600); }
-.tick svg { width: 17px; height: 17px; }
-.points strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-.points span { display: block; font-size: 13.5px; color: var(--muted); }
+.tick { flex: none; align-self: center; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-50); border: 1px solid var(--blue-100); color: var(--blue-600); }
+.tick svg { display: block; width: 17px; height: 17px; }
+.points div strong { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.points div span { display: block; font-size: 13.5px; color: var(--muted); }
 
 /* ---------- Map ---------- */
 .map { position: relative; margin: 0; align-self: center; container-type: inline-size; }
 .map svg { display: block; width: 100%; height: auto; overflow: visible; }
-.region { fill: #d3e3f3; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; transition: fill .3s; }
+.region { fill: #d3e3f3; stroke: #fff; stroke-width: 2.4; stroke-linejoin: round; }
+/* the map is a picture, not a control: no hover, pointer or selection */
+.map svg, .card { pointer-events: none; user-select: none; }
 .region:nth-child(3n + 1) { fill: #cbdef1; }
 .region:nth-child(4n + 2) { fill: #dbe8f5; }
-.region:hover { fill: #c0d6ec; }
 .route { fill: none; stroke: #4f8fc2; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: .1 11; }
 .leader { stroke: #4f8fc2; stroke-width: 1.6; }
 .pulse { transform-box: fill-box; transform-origin: center; }

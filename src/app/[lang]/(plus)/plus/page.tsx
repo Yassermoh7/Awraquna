@@ -14,6 +14,7 @@ import { commerce } from '@/lib/commerce';
 import { alternates, localePath } from '@/lib/i18n';
 import { legalPath } from '@/lib/links';
 import { site, whatsappLink } from '@/lib/site';
+import { Rich, plainText } from '@/components/plus/Rich';
 
 /** Refresh catalogue data from Odoo every 5 minutes (new products appear without a rebuild). */
 export const revalidate = 300;
@@ -165,7 +166,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
       <section className={ui.section} aria-labelledby="best-title">
         <div className={ui.container}>
           <div className={ui.secHead} data-reveal>
-            <div><h2 id="best-title">{h.best.title}</h2></div>
+            <div><h2 id="best-title"><Rich text={h.best.title} /></h2></div>
           </div>
           <Tabs
             label={h.best.tabsLabel}
@@ -179,7 +180,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
                 count: total,
                 icon: <Icon />,
                 panel: (
-                  <Carousel label={`${h.best.title}: ${t.industryShort[ind.slug] ?? name(ind)}`} prevLabel={t.common.prev} nextLabel={t.common.next}>
+                  <Carousel label={`${plainText(h.best.title)}: ${t.industryShort[ind.slug] ?? name(ind)}`} prevLabel={t.common.prev} nextLabel={t.common.next}>
                     {items.map((p, i) => (
                       <ProductCard key={p.id} product={p} categories={categories} lang={lang} flag={i < picks ? t.common.bestSeller : undefined} sizes="(max-width: 760px) 62vw, 300px" />
                     ))}
@@ -196,7 +197,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
         <div className={ui.container}>
           <div className={`${ui.secHead} ${home.centerHead}`} data-reveal>
             <div>
-              <h2 id="order-title">{h.order.title}</h2>
+              <h2 id="order-title"><Rich text={h.order.title} /></h2>
               <p>{h.order.text}</p>
             </div>
           </div>
@@ -233,7 +234,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
       <section className={ui.section} aria-labelledby="why-title">
         <div className={`${ui.container} ${home.whyGrid}`}>
           <div className={home.whyIntro} data-reveal>
-            <h2 id="why-title">{h.why.title}</h2>
+            <h2 id="why-title"><Rich text={h.why.title} /></h2>
             <p>{h.why.text}</p>
             <Link className={ui.linkArrow} href={localePath(lang, '/about-us')}>{t.common.learnMore} {arrow}</Link>
           </div>
@@ -255,7 +256,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
       {/* ---------- Clients: two rows of logos drifting in opposite directions ---------- */}
       <section className={home.clients} aria-labelledby="clients-title">
         <div className={ui.container}>
-          <h2 id="clients-title" data-reveal>{h.clients.title}</h2>
+          <h2 id="clients-title" data-reveal><Rich text={h.clients.title} /></h2>
         </div>
         <div className={home.marquee} data-reveal="fade">
           {plusConfig.clients.map((row, r) => (

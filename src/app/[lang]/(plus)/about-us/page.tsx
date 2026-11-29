@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { toLocale } from '@/components/plus/helpers';
-import { Arrow, Box, Calendar, Check, Printer, Shield, Truck, User } from '@/components/plus/icons';
+import { Arrow, Box, Calendar, Check, ClipboardCheck, Headset, Layers, Printer, Shield } from '@/components/plus/icons';
 import pages from '@/components/plus/pages.module.css';
 import ServeMap from '@/components/plus/ServeMap';
 import serve from '@/components/plus/serve.module.css';
+import work from '@/components/plus/work.module.css';
+import { Rich } from '@/components/plus/Rich';
 import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
@@ -21,7 +23,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
   const t = getPlusCopy(lang);
   const a = t.about;
   const highlightIcons = [Calendar, Box, Printer, Shield];
-  const differentIcons = [Truck, Check, User];
+  const differentIcons = [Layers, ClipboardCheck, Headset];
   const storyImages = ['/images/plus/pos-counter.jpg', '/images/plus/industry-logistics.jpg', '/images/plus/industry-retail.png'];
 
   return (
@@ -35,7 +37,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
                 <li aria-current="page">{a.eyebrow}</li>
               </ol>
             </nav>
-            <h1>{a.title}</h1>
+            <h1><Rich text={a.title} /></h1>
             <p className={pages.lead}>{a.lead}</p>
             <div className={pages.ctas}>
               <Link className={`${ui.btn} ${ui.primary}`} href={localePath(lang, '/contactus')}>{a.contactSales} <Arrow /></Link>
@@ -64,7 +66,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
 
       <section className={ui.section} aria-labelledby="story-title">
         <div className={ui.container}>
-          <div className={ui.secHead} data-reveal><div><h2 id="story-title">{a.storyTitle}</h2><p>{a.storyText}</p></div></div>
+          <div className={ui.secHead} data-reveal><div><h2 id="story-title"><Rich text={a.storyTitle} /></h2><p>{a.storyText}</p></div></div>
           <ol className={pages.story} role="list">
             {a.story.map((s, i) => (
               <li key={s.title} className={pages.storyCard} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
@@ -79,36 +81,50 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
         </div>
       </section>
 
-      <section className={ui.sectionAlt} aria-labelledby="diff-title">
+      {/* ---------- What makes us different / How we work ---------- */}
+      <section className={work.work}>
         <div className={ui.container}>
-          <div className={ui.secHead} data-reveal><div><h2 id="diff-title">{a.differentTitle}</h2><p>{a.differentText}</p></div></div>
-          <div className={pages.cards3}>
-            {a.different.map((d, i) => {
-              const Icon = differentIcons[i];
-              return (
-                <article key={d.title} className={pages.card} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
-                  <span className={pages.cardIcon}><Icon /></span>
-                  <h3>{d.title}</h3>
-                  <p>{d.text}</p>
-                  <ul>{d.points.map((pt) => <li key={pt}><Check />{pt}</li>)}</ul>
-                </article>
-              );
-            })}
+          <div className={work.row} aria-labelledby="diff-title">
+            <div className={work.copy} data-reveal="left">
+              <h2 id="diff-title"><Rich text={a.differentTitle} /></h2>
+              <p className={work.lead}>{a.differentText}</p>
+              <ul className={work.values}>
+                {a.different.map((d, i) => {
+                  const Icon = differentIcons[i];
+                  return (
+                    <li key={d.title}>
+                      <span className={work.valueIcon} aria-hidden="true"><Icon /></span>
+                      <h3>{d.title}</h3>
+                      <p>{d.text}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <div className={work.photo} data-reveal="fade">
+              <Image src="/images/plus/about/delivery.jpg" alt={a.differentImageAlt} fill sizes="(max-width: 980px) 100vw, 560px" />
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section className={ui.section}>
-        <div className={`${ui.container} ${pages.split}`}>
-          <div className={pages.panel} data-reveal>
-            <h2>{a.qualityTitle}</h2>
-            <p className={pages.panelLead}>{a.qualityText}</p>
-            <ul className={pages.checkList} data-stagger>{a.quality.map((q) => <li key={q}><Check />{q}</li>)}</ul>
-          </div>
-          <div className={pages.panel} data-reveal data-reveal-delay="2">
-            <h2>{a.howTitle}</h2>
-            <p className={pages.panelLead}>{a.howText}</p>
-            <ol className={pages.timeline} data-stagger>{a.how.map((h, i) => <li key={h.title}><span>{i + 1}</span><div><h3>{h.title}</h3><p>{h.text}</p></div></li>)}</ol>
+          <hr className={work.divider} />
+
+          <div className={`${work.row} ${work.rowFlip}`} aria-labelledby="how-title">
+            <div className={work.photo} data-reveal="fade">
+              <Image src="/images/plus/about/checklist.jpg" alt={a.howImageAlt} fill sizes="(max-width: 980px) 100vw, 420px" />
+            </div>
+            <div className={work.copy} data-reveal="right">
+              <h2 id="how-title"><Rich text={a.howTitle} /></h2>
+              <p className={work.lead}>{a.howText}</p>
+              <ol className={work.steps} role="list">
+                {a.how.map((h, i) => (
+                  <li key={h.title}>
+                    <span className={work.num} aria-hidden="true">{i + 1}</span>
+                    <h3>{h.title}</h3>
+                    <p>{h.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>

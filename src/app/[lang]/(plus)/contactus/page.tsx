@@ -8,6 +8,7 @@ import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
 import { site, whatsappLink } from '@/lib/site';
+import { Rich } from '@/components/plus/Rich';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/contactus'>): Promise<Metadata> {
   const lang = toLocale((await params).lang);
@@ -45,7 +46,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<'/
 
         <div className={styles.grid}>
           <div>
-            <h1 className={styles.title}>{c.title}</h1>
+            <h1 className={styles.title}><Rich text={c.title} /></h1>
             <p className={styles.lead}>{c.lead}</p>
             <ContactForm lang={lang} initialMode={type === 'bulk' ? 'bulk' : 'general'} />
           </div>

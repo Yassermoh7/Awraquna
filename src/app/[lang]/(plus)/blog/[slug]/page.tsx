@@ -10,6 +10,7 @@ import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy, plusConfig } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
 import { site } from '@/lib/site';
+import { Rich } from '@/components/plus/Rich';
 
 /**
  * One news article, opened from its picture or title on the news page (/blog). Laid out like
@@ -105,7 +106,7 @@ export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blo
       <section className={article.next} aria-labelledby="next-title">
         <div className={ui.container}>
           <div className={ui.secHead}>
-            <div><h2 id="next-title">{b.readNext}</h2></div>
+            <div><h2 id="next-title"><Rich text={b.readNext} /></h2></div>
             <Link className={ui.linkArrow} href={localePath(lang, '/blog')}>{b.allNews} <Arrow /></Link>
           </div>
           <div className={pages.posts}>

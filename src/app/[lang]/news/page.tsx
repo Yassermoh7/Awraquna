@@ -6,6 +6,7 @@ import styles from '@/components/group/news.module.css';
 import { groupChrome, groupNews } from '@/content/group';
 import { getPlusCopy, plusConfig } from '@/content/plus';
 import { alternates, isLocale, localePath, type Locale } from '@/lib/i18n';
+import { plainText } from '@/components/plus/Rich';
 
 /**
  * Group-level news: the same posts as the Plus news page (/blog), framed for the whole
@@ -79,7 +80,7 @@ export default async function GroupNewsPage({ params }: PageProps<'/[lang]/news'
 
           <section className={styles.quick} aria-labelledby="quick-title" data-reveal>
             <div>
-              <h2 id="quick-title">{b.quickTitle}</h2>
+              <h2 id="quick-title">{plainText(b.quickTitle)}</h2>
               <p>{b.quickText}</p>
             </div>
             <ul className={styles.quickList} data-stagger>

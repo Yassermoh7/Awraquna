@@ -7,6 +7,7 @@ import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy } from '@/content/plus';
 import { commerce } from '@/lib/commerce';
 import { alternates, localePath } from '@/lib/i18n';
+import { Rich, plainText } from '@/components/plus/Rich';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/shop/cart'>): Promise<Metadata> {
   const lang = toLocale((await params).lang);
@@ -26,10 +27,10 @@ export default async function CartPage({ params }: PageProps<'/[lang]/shop/cart'
             <ol>
               <li><Link href={localePath(lang, '/plus')}>{t.common.home}</Link></li>
               <li><Link href={localePath(lang, '/shop')}>{t.common.shop}</Link></li>
-              <li aria-current="page">{t.cart.title}</li>
+              <li aria-current="page">{plainText(t.cart.title)}</li>
             </ol>
           </nav>
-          <h1>{t.cart.title}</h1>
+          <h1><Rich text={t.cart.title} /></h1>
           <p>{t.cart.intro}</p>
         </div>
       </div>
