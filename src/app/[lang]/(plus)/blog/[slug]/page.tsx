@@ -4,12 +4,18 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { toLocale } from '@/components/plus/helpers';
 import { Arrow } from '@/components/plus/icons';
+import article from '@/components/plus/article.module.css';
 import pages from '@/components/plus/pages.module.css';
 import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy, plusConfig } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
+import { site } from '@/lib/site';
 
-/** One news update, opened from its picture or title on the news page (/blog). */
+/**
+ * One news article, opened from its picture or title on the news page (/blog). Laid out like
+ * the original Odoo blog post: cover photo with the title on it, a meta line, the article body,
+ * share links, then the other updates.
+ */
 export function generateStaticParams() {
   return plusConfig.newsSlugs.map((slug) => ({ slug }));
 }
@@ -28,7 +34,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/blog/[slug
   };
 }
 
-export default async function NewsPostPage({ params }: PageProps<'/[lang]/blog/[slug]'>) {
+export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blog/[slug]'>) {
   const { lang: raw, slug } = await params;
   const lang = toLocale(raw);
   const i = plusConfig.newsSlugs.indexOf(slug);
@@ -37,48 +43,69 @@ export default async function NewsPostPage({ params }: PageProps<'/[lang]/blog/[
   const t = getPlusCopy(lang);
   const b = t.blog;
   const post = b.posts[i];
-  const others = b.posts.map((p, j) => ({ p, j })).filter(({ j }) => j !== i);
   const href = (j: number) => localePath(lang, `/blog/${plusConfig.newsSlugs[j]}`);
+  const others = b.posts.map((p, j) => ({ p, j })).filter(({ j }) => j !== i);
+  const url = encodeURIComponent(`${site.url}${href(i)}`);
+  const title = encodeURIComponent(post.title);
 
   return (
-    <>
-      <section className={`${ui.pageHead} ${pages.articleTop}`}>
-        <div className={ui.container}>
-          <nav className={ui.breadcrumbs} aria-label={t.common.breadcrumb}>
+    <article>
+      {/* ---------- Cover: photo with the title on it ---------- */}
+      <header className={article.cover}>
+        <Image className={article.coverImg} src={plusConfig.newsImages[i]} alt="" fill preload sizes="100vw" />
+        <div className={`${ui.container} ${article.coverInner}`}>
+          <nav className={article.crumbs} aria-label={t.common.breadcrumb}>
             <ol>
               <li><Link href={localePath(lang, '/plus')}>{t.common.home}</Link></li>
               <li><Link href={localePath(lang, '/blog')}>{b.eyebrow}</Link></li>
-              <li aria-current="page">{post.title}</li>
             </ol>
           </nav>
-        </div>
-      </section>
-
-      <article className={`${ui.container} ${pages.article}`}>
-        <header className={pages.articleHead}>
-          <div className={pages.postMeta}><span className={pages.tag}>{post.tag}</span><span>{post.date}</span><span>{b.readTime}</span></div>
+          <span className={article.tag}>{b.update} · {post.tag}</span>
           <h1>{post.title}</h1>
-          <p>{post.text}</p>
-        </header>
-        <div className={pages.articleImg}>
-          <Image src={plusConfig.newsImages[i]} alt="" fill preload sizes="(max-width: 1180px) 100vw, 1100px" />
+          <p className={article.subtitle}>{post.text}</p>
+          <p className={article.meta}>
+            <span>{b.by}</span><span aria-hidden="true">·</span><span>{post.date}</span><span aria-hidden="true">·</span><span>{b.readTime}</span>
+          </p>
         </div>
-        <aside className={pages.articleCta}>
-          <div>
-            <h2>{b.ctaTitle}</h2>
-            <p>{b.ctaText}</p>
-          </div>
-          <div className={pages.ctas}>
-            <Link className={`${ui.btn} ${ui.primary}`} href={localePath(lang, '/contactus')}>{b.ctaButton} <Arrow /></Link>
-            <Link className={`${ui.btn} ${ui.ghost}`} href={localePath(lang, '/blog')}>{b.allNews}</Link>
-          </div>
-        </aside>
-      </article>
+      </header>
 
-      <section className={pages.articleMore} aria-labelledby="more-title">
+      {/* ---------- Body ---------- */}
+      <div className={`${ui.container} ${article.layout}`}>
+        <div className={article.body}>
+          {post.body.map((section, k) => (
+            <section key={k}>
+              {section.h && <h2>{section.h}</h2>}
+              {section.p?.map((para) => <p key={para}>{para}</p>)}
+              {section.list && <ul>{section.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+            </section>
+          ))}
+
+          <aside className={article.cta}>
+            <div>
+              <h2>{b.ctaTitle}</h2>
+              <p>{b.ctaText}</p>
+            </div>
+            <Link className={`${ui.btn} ${ui.primary}`} href={localePath(lang, '/contactus')}>{b.ctaButton} <Arrow /></Link>
+          </aside>
+        </div>
+
+        <aside className={article.side} aria-label={b.share}>
+          <p className={article.sideTitle}>{b.share}</p>
+          <ul className={article.share}>
+            <li><a href={`https://wa.me/?text=${title}%20${url}`} target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a></li>
+            <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a></li>
+            <li><a href={`https://x.com/intent/post?url=${url}&text=${title}`} target="_blank" rel="noopener" aria-label="X">X</a></li>
+            <li><a href={`mailto:?subject=${title}&body=${url}`}>Email</a></li>
+          </ul>
+          <Link className={ui.linkArrow} href={localePath(lang, '/blog')}>{b.allNews} <Arrow /></Link>
+        </aside>
+      </div>
+
+      {/* ---------- Read next ---------- */}
+      <section className={article.next} aria-labelledby="next-title">
         <div className={ui.container}>
           <div className={ui.secHead}>
-            <div><h2 id="more-title">{b.more}</h2></div>
+            <div><h2 id="next-title">{b.readNext}</h2></div>
             <Link className={ui.linkArrow} href={localePath(lang, '/blog')}>{b.allNews} <Arrow /></Link>
           </div>
           <div className={pages.posts}>
@@ -98,6 +125,6 @@ export default async function NewsPostPage({ params }: PageProps<'/[lang]/blog/[
           </div>
         </div>
       </section>
-    </>
+    </article>
   );
 }

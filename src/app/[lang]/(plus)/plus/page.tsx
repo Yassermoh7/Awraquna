@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Carousel from '@/components/plus/Carousel';
 import ProductCard from '@/components/plus/ProductCard';
 import Tabs from '@/components/plus/Tabs';
-import { categoryHref, industryHref, sortProducts, toLocale, widthOf } from '@/components/plus/helpers';
+import { categoryHref, sortProducts, toLocale, widthOf } from '@/components/plus/helpers';
 import { Arrow, Box, Calendar, Cross, Leaf, Pin, Printer, Search, Seal, Shield, Store, Truck, Utensils } from '@/components/plus/icons';
 import home from '@/components/plus/home.module.css';
 import range from '@/components/plus/range.module.css';
@@ -158,34 +158,6 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
               );
             })}
           </ul>
-        </div>
-      </section>
-
-      {/* ---------- Industries (bento) ---------- */}
-      <section className={ui.sectionAlt} aria-labelledby="inds-title">
-        <div className={ui.container}>
-          <div className={ui.secHead} data-reveal>
-            <div>
-              <h2 id="inds-title">{h.industries.title}</h2>
-              <p>{h.industries.text}</p>
-            </div>
-          </div>
-          <div className={home.bento}>
-            {industries.map((c, i) => {
-              const Icon = industryIcons[c.slug] ?? Store;
-              return (
-                <article key={c.slug} className={home.ind} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
-                  <Image src={plusConfig.industryImages[c.slug] ?? '/images/plus/pos-counter.jpg'} alt="" fill sizes={i === 0 ? '(max-width: 980px) 100vw, 640px' : '(max-width: 980px) 50vw, 420px'} />
-                  <span className={home.indIcon} aria-hidden="true"><Icon /></span>
-                  <div className={home.indBody}>
-                    <h3><Link href={industryHref(lang, c.slug)}>{name(c)}</Link></h3>
-                    <p>{t.categories[c.slug]?.blurb}</p>
-                    <span className={home.indGo}>{h.industries.shop(t.industryShort[c.slug] ?? name(c))} {arrow}</span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
         </div>
       </section>
 
