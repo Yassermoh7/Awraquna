@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/plus'>): P
     title: t.homeTitle,
     description: t.homeDescription,
     alternates: alternates('/plus', lang),
-    openGraph: { title: t.homeTitle, description: t.homeDescription, images: ['/images/plus/hero-still.jpg'] },
+    openGraph: { title: t.homeTitle, description: t.homeDescription, images: ['/images/plus/hero-rolls.jpg'] },
   };
 }
 
@@ -75,7 +75,13 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
     <>
       {/* ---------- Hero ---------- */}
       <section className={home.hero} aria-labelledby="hero-title">
-        <div className={home.heroMedia} data-parallax="0.1"><Image className={home.heroImage} src="/images/plus/hero-still.jpg" alt={h.heroAlt} fill preload sizes="100vw" /></div>
+        {/* Background photo drifts slower than the page (parallax). Arabic gets its own shot with the products on
+            the left, so the copy has room on the right and the printed logos still read the right way round. */}
+        <div className={home.heroMedia}>
+          <div className={home.heroLayer} data-parallax="0.28">
+            <Image className={home.heroImage} src={lang === 'ar' ? '/images/plus/hero-rolls-rtl.jpg' : '/images/plus/hero-rolls.jpg'} alt={h.heroAlt} fill preload sizes="100vw" />
+          </div>
+        </div>
         <div className={`${ui.container} ${home.heroInner}`}>
           <div className={home.heroCopy}>
             <h1 id="hero-title">{h.titleA}<em>{h.titleEm}</em>{h.titleB}</h1>
@@ -269,13 +275,30 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
         </div>
       </section>
 
-      {/* TODO(client): replace placeholders with client logos once written permission is confirmed */}
+      {/* ---------- Clients: two rows of logos drifting in opposite directions ---------- */}
       <section className={home.clients} aria-labelledby="clients-title">
         <div className={ui.container}>
           <h2 id="clients-title" data-reveal>{h.clients.title}</h2>
-          <ul className={home.logoRow} data-stagger="fade">
-            {Array.from({ length: 6 }, (_, i) => <li key={i} className={home.logoTile}>{h.clients.tile}</li>)}
-          </ul>
+        </div>
+        <div className={home.marquee} data-reveal="fade">
+          {plusConfig.clients.map((row, r) => (
+            <div key={r} className={home.marqueeRow} data-dir={r % 2 ? 'reverse' : undefined}>
+              {/* The row is drawn twice so the loop is seamless; the copy is hidden from assistive tech. */}
+              {[0, 1].map((copy) => (
+                <ul key={copy} className={home.logoTrack} aria-hidden={copy === 1 || undefined}>
+                  {row.map((c) => {
+                    const ar = c.w / c.h;
+                    const height = Math.round(Math.min(60, Math.max(26, 50 / ar ** 0.45)));
+                    return (
+                      <li key={c.file} className={home.logoTile}>
+                        <Image src={`/images/clients/${c.file}.png`} alt={copy === 0 ? c.name : ''} width={Math.round(height * ar)} height={height} sizes={`${Math.round(height * ar * 2)}px`} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 

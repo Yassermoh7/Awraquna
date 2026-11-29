@@ -63,10 +63,17 @@
 :global([dir='rtl']) .stats li { font-family: var(--font-arabic); letter-spacing: 0; font-size: 15px; }
 
 /* ---------- One vision ---------- */
-.vision { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; background: #f1ece8; }
+/* The copy starts on the same vertical line as the 1180px content column used by the sections below
+   (divisions, contact): page gutter, plus whatever is left over when the page is wider than the column. */
+.vision {
+  --gutter: clamp(18px, 4vw, 48px); --column: 1180px;
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; background: #f1ece8; container-type: inline-size;
+}
 .visionText {
   display: grid; align-content: center; gap: 22px;
-  padding: clamp(48px, 7vw, 110px) clamp(24px, 6vw, 96px);
+  padding-block: clamp(48px, 7vw, 110px);
+  padding-inline-start: calc(var(--gutter) + max(0px, (100cqw - 2 * var(--gutter) - var(--column)) / 2));
+  padding-inline-end: clamp(24px, 5vw, 72px);
 }
 .serifTitle {
   font-family: var(--font-serif); font-weight: 500;
@@ -127,6 +134,7 @@
   .stats ul { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   .stats li:nth-child(3) { border-inline-start: 0; }
   .vision { grid-template-columns: 1fr; }
+  .visionText { padding-inline: var(--gutter); }
   .visionImage { min-height: 300px; order: -1; }
   .cards, .contactGrid { grid-template-columns: 1fr; }
 }

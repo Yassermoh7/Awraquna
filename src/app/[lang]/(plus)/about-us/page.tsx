@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { toLocale } from '@/components/plus/helpers';
-import { Arrow, Box, Calendar, Check, Pin, Printer, Shield, Truck, User } from '@/components/plus/icons';
+import { Arrow, Box, Calendar, Check, Printer, Shield, Truck, User } from '@/components/plus/icons';
 import pages from '@/components/plus/pages.module.css';
+import ServeMap from '@/components/plus/ServeMap';
+import serve from '@/components/plus/serve.module.css';
 import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
@@ -111,15 +113,21 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
         </div>
       </section>
 
-      <section className={pages.serve} aria-labelledby="serve-title">
-        <div className={`${ui.container} ${pages.serveInner}`} data-reveal>
-          <div>
-            <h2 id="serve-title">{a.serveTitle}</h2>
-            <p>{a.serveText}</p>
+      <section className={serve.serve} aria-labelledby="serve-title">
+        <div className={`${ui.container} ${serve.inner}`}>
+          <div className={serve.copy} data-reveal="left">
+            <p className={serve.eyebrow}>{a.serveEyebrow}</p>
+            <h2 id="serve-title">{a.serveTitleA}<em>{a.serveTitleEm}</em></h2>
+            <p className={serve.lead}>{a.serveText}</p>
+            <Link className={`${ui.linkArrow} ${serve.ask}`} href={localePath(lang, '/contactus')}>{a.serveAsk} <Arrow /></Link>
+            <ul className={serve.points} data-stagger>
+              {a.servePoints.map((pt) => (
+                <li key={pt.title}><span className={serve.tick} aria-hidden="true"><Check /></span><div><strong>{pt.title}</strong><span>{pt.text}</span></div></li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <ul className={pages.cities}>{a.cities.map((c) => <li key={c}><Pin />{c}</li>)}</ul>
-            <Link className={ui.linkArrow} href={localePath(lang, '/contactus')}>{a.serveAsk} <Arrow /></Link>
+          <div data-reveal="fade" style={{ display: 'grid' }}>
+            <ServeMap label={a.serveMapLabel} credit={a.mapCredit} cities={a.cities} />
           </div>
         </div>
       </section>

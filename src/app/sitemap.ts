@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { commerce } from '@/lib/commerce';
 import { articleSlugs, serviceSlugs } from '@/content/legal';
+import { plusConfig } from '@/content/plus';
 import { localePath } from '@/lib/i18n';
 import { legalPath } from '@/lib/links';
 import { site } from '@/lib/site';
@@ -26,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     plain('/shop', .9),
     ...products.map((p) => plain(`/shop/${p.slug}`, .8)),
     ...['/about-us', '/contactus', '/blog', '/news', '/jobs', '/privacy', '/terms'].map((p) => plain(p, .5)),
+    ...plusConfig.newsSlugs.map((s) => plain(`/blog/${s}`, .4)),
     entry((l) => legalPath(l), .9),
     ...['/services', '/about', '/resources', '/contact'].map((p) => entry((l) => legalPath(l, p), .7)),
     ...serviceSlugs.map((s) => entry((l) => legalPath(l, `/services/${s}`), .7)),

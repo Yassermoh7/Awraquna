@@ -1,4 +1,9 @@
 import type { NextConfig } from 'next';
+import { plusConfig } from './src/content/plus';
+
+// Old Odoo blog URLs (/blog/<blog>/<post>) go to the news page, except our own news updates (/blog/<slug>).
+const ownPosts = plusConfig.newsSlugs.map((slug) => `${slug}$`).join('|');
+const oldBlogPath = `/blog/:path((?!(?:${ownPosts})).+)`;
 
 // Product images come from Odoo when COMMERCE_SOURCE=odoo.
 const odoo = process.env.ODOO_URL ? new URL(process.env.ODOO_URL) : null;
@@ -33,8 +38,8 @@ const nextConfig: NextConfig = {
       { source: '/ar/shop/page/:n', destination: '/ar/shop', permanent: true },
       { source: '/shop/change_pricelist/:id', destination: '/shop', permanent: true },
       { source: '/ar/shop/change_pricelist/:id', destination: '/ar/shop', permanent: true },
-      { source: '/blog/:path+', destination: '/blog', permanent: true },
-      { source: '/ar/blog/:path+', destination: '/ar/blog', permanent: true },
+      { source: oldBlogPath, destination: '/blog', permanent: true },
+      { source: `/ar${oldBlogPath}`, destination: '/ar/blog', permanent: true },
       { source: '/aboutus', destination: '/about-us', permanent: true },
       { source: '/ar/aboutus', destination: '/ar/about-us', permanent: true },
       { source: '/contact', destination: '/contactus', permanent: true },

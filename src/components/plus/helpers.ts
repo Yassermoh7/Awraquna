@@ -24,6 +24,7 @@ export function localiseValue(value: string, lang: Locale) {
     .replace(/\brolls?\b/gi, 'رول')
     .replace(/\bboxes?\b/gi, 'علبة')
     .replace(/\bpcs\b/gi, 'قطعة')
+    .replace(/\binch(es)?\b/gi, 'إنش')
     .replace(/\bGSM\b/g, 'غم/م²');
 }
 

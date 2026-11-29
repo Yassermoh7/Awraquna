@@ -31,6 +31,8 @@ export default async function GroupNewsPage({ params }: PageProps<'/[lang]/news'
   const b = getPlusCopy(lang).blog;
   const images = plusConfig.newsImages;
   const [featured, ...rest] = b.posts;
+  // Pictures and titles open the full update on the Awraquna Plus news page
+  const postHref = (i: number) => localePath(lang, `/blog/${plusConfig.newsSlugs[i]}`);
 
   return (
     <div className={styles.page}>
@@ -53,10 +55,10 @@ export default async function GroupNewsPage({ params }: PageProps<'/[lang]/news'
 
         <div className={styles.body}>
           <article className={styles.featured} data-reveal>
-            <div className={styles.featuredImg}><Image src={images[0]} alt="" fill sizes="(max-width: 980px) 100vw, 640px" preload /></div>
+            <Link className={styles.featuredImg} href={postHref(0)} tabIndex={-1} aria-hidden="true"><Image src={images[0]} alt="" fill sizes="(max-width: 980px) 100vw, 640px" preload /></Link>
             <div className={styles.featuredBody}>
               <div className={styles.meta}><span className={styles.tag}>{featured.tag}</span><span>{featured.date}</span><span>{b.readTime}</span></div>
-              <h2>{featured.title}</h2>
+              <h2><Link href={postHref(0)}>{featured.title}</Link></h2>
               <p>{featured.text}</p>
             </div>
           </article>
@@ -64,10 +66,10 @@ export default async function GroupNewsPage({ params }: PageProps<'/[lang]/news'
           <div className={styles.posts}>
             {rest.map((post, i) => (
               <article key={post.title} className={styles.post} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
-                <div className={styles.postImg}><Image src={images[i + 1]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" /></div>
+                <Link className={styles.postImg} href={postHref(i + 1)} tabIndex={-1} aria-hidden="true"><Image src={images[i + 1]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" /></Link>
                 <div className={styles.postBody}>
                   <div className={styles.meta}><span className={styles.tag}>{post.tag}</span><span>{post.date}</span></div>
-                  <h2>{post.title}</h2>
+                  <h2><Link href={postHref(i + 1)}>{post.title}</Link></h2>
                   <p>{post.text}</p>
                   <span className={styles.postFoot}>{b.update} · {b.readTime}</span>
                 </div>

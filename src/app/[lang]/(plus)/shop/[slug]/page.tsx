@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProductCard from '@/components/plus/ProductCard';
 import ProductGallery from '@/components/plus/ProductGallery';
+import PrinterCompat from '@/components/plus/PrinterCompat';
 import ProductPurchase from '@/components/plus/ProductPurchase';
 import { categoryHref, categoryLabel, defaultUnit, localiseValue, productName, sortProducts, spec, toLocale } from '@/components/plus/helpers';
 import { WhatsApp } from '@/components/plus/icons';
@@ -117,6 +118,8 @@ export default async function ProductPage({ params }: PageProps<'/[lang]/shop/[s
                 <a href={whatsappLink(site.plus.whatsapp, `${p.sku} — ${name}`)} target="_blank" rel="noopener">WhatsApp</a>
               </span>
             </p>
+
+            <PrinterCompat product={p} lang={lang} />
 
             <table className={shop.specTable}>
               <caption>{t.product.specs}</caption>
