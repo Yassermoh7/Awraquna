@@ -12,7 +12,6 @@ import { getPlusCopy, plusConfig } from '@/content/plus';
 import { commerce } from '@/lib/commerce';
 import { alternates, localePath } from '@/lib/i18n';
 import { site, whatsappLink } from '@/lib/site';
-import { Rich, plainText } from '@/components/plus/Rich';
 
 export async function generateMetadata({ params, searchParams }: PageProps<'/[lang]/shop'>): Promise<Metadata> {
   const lang = toLocale((await params).lang);
@@ -65,10 +64,10 @@ export default async function ShopPage({ params, searchParams }: PageProps<'/[la
           <nav className={ui.breadcrumbs} aria-label={t.common.breadcrumb}>
             <ol>
               <li><Link href={localePath(lang, '/plus')}>{t.common.home}</Link></li>
-              <li aria-current="page">{plainText(t.shop.title)}</li>
+              <li aria-current="page">{t.shop.title}</li>
             </ol>
           </nav>
-          <h1><Rich text={t.shop.title} /></h1>
+          <h1>{t.shop.title}</h1>
           <p>{t.shop.intro}</p>
           <nav className={shop.quick} aria-label={t.shop.browseCategories}>
             {top.map((c) => (

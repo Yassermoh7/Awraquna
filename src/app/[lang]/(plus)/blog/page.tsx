@@ -7,7 +7,6 @@ import pages from '@/components/plus/pages.module.css';
 import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy, plusConfig } from '@/content/plus';
 import { alternates, localePath } from '@/lib/i18n';
-import { Rich } from '@/components/plus/Rich';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/blog'>): Promise<Metadata> {
   const lang = toLocale((await params).lang);
@@ -33,7 +32,7 @@ export default async function NewsPage({ params }: PageProps<'/[lang]/blog'>) {
               <li aria-current="page">{b.eyebrow}</li>
             </ol>
           </nav>
-          <h1><Rich text={b.title} /></h1>
+          <h1>{b.title}</h1>
           <p>{b.lead}</p>
         </div>
       </section>
@@ -69,7 +68,7 @@ export default async function NewsPage({ params }: PageProps<'/[lang]/blog'>) {
 
         <section className={pages.quick} aria-labelledby="quick-title" data-reveal>
           <div>
-            <h2 id="quick-title"><Rich text={b.quickTitle} /></h2>
+            <h2 id="quick-title">{b.quickTitle}</h2>
             <p>{b.quickText}</p>
           </div>
           <ul className={pages.quickList} data-stagger>

@@ -271,7 +271,7 @@ const en = {
   } as Record<string, { blurb: string; meta: string; intro: string }>,
 
   shop: {
-    title: 'All *products*',
+    title: 'All products',
     intro: 'Filter by product type, industry or width — or search by size, e.g. “80×80”.',
     searchLabel: 'Search products',
     searchPlaceholder: 'Search by name, code or size',
@@ -506,7 +506,7 @@ const en = {
 
   blog: {
     eyebrow: 'News',
-    title: 'News *and updates*',
+    title: 'News and updates',
     lead: 'Updates on stock, delivery and operations.',
     readTime: '3 min read',
     update: 'Update',
@@ -549,7 +549,7 @@ const en = {
       ] as ArticleSection[],
       },
     ],
-    quickTitle: 'Quick *updates*',
+    quickTitle: 'Quick updates',
     quickText: 'Short notes on availability and small operational changes.',
     quick: [
       { title: 'Specs refreshed', text: 'Updated common roll sizes and label materials.' },
@@ -802,7 +802,7 @@ const ar: PlusCopy = {
   },
 
   shop: {
-    title: 'جميع *المنتجات*',
+    title: 'جميع المنتجات',
     intro: 'صفِّ حسب نوع المنتج أو القطاع أو العرض — أو ابحث بالمقاس، مثل «80×80».',
     searchLabel: 'ابحث عن المنتجات',
     searchPlaceholder: 'ابحث بالاسم أو الرمز أو المقاس',
@@ -1037,7 +1037,7 @@ const ar: PlusCopy = {
 
   blog: {
     eyebrow: 'الأخبار',
-    title: 'الأخبار *والمستجدات*',
+    title: 'الأخبار والمستجدات',
     lead: 'مستجدات حول المخزون والتوصيل والعمليات.',
     readTime: 'قراءة في 3 دقائق',
     update: 'تحديث',
@@ -1079,7 +1079,7 @@ const ar: PlusCopy = {
       ],
       },
     ],
-    quickTitle: 'تحديثات *سريعة*',
+    quickTitle: 'تحديثات سريعة',
     quickText: 'ملاحظات قصيرة حول التوفر والتغييرات التشغيلية الصغيرة.',
     quick: [
       { title: 'تحديث المواصفات', text: 'حدّثنا مقاسات الرولات الشائعة وخامات الملصقات.' },
