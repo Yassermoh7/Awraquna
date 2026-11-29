@@ -35,7 +35,7 @@ export const plusConfig = {
   newsImages: ['/images/plus/news/stock.jpg', '/images/plus/news/fleet.jpg', '/images/plus/news/bpa.jpg', '/images/plus/news/growth.jpg'],
   /** URL slugs of the news posts (/blog/<slug>), same order as the posts; shared by both languages. */
   newsSlugs: ['enhanced-stock-availability', 'expanded-delivery-fleet', 'bpa-free-certification', 'operational-growth-ksa'],
-  /** Client logos for "Trusted by businesses across Saudi Arabia" (public/images/clients), shown in two scrolling rows. */
+  /** Client logos for "Trusted by businesses across Saudi Arabia" (public/images/clients), shown as one continuous scrolling line (the two groups are joined in order). */
   clients: [
     [
       { file: 'subway', name: 'Subway', w: 1101, h: 220 },

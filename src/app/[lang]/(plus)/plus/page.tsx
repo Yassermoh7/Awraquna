@@ -33,6 +33,26 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/plus'>): P
 const industryIcons: Record<string, typeof Store> = {
   'retail-27': Store, 'restaurants-26': Utensils, 'logistics-30': Truck, 'healthcare-31': Cross,
 };
+// Hero still life, split into an empty backdrop plus each product cut out of the 2400×1357 photo (x/y/w/h are
+// their boxes in it), so every roll can float on its own. Back to front: the ribbon covers the paper roll's tail.
+// Arabic has its own mirrored shot with the logos re-set, hence a second set of boxes.
+const HERO = { w: 2400, h: 1357 };
+const heroLayers = {
+  ltr: [
+    { key: 'paper', x: 1051, y: 229, w: 542, h: 592 },
+    { key: 'label', x: 1670, y: 277, w: 389, h: 406 },
+    { key: 'ribbon', x: 1205, y: 645, w: 470, h: 368 },
+    { key: 'blue', x: 1699, y: 722, w: 282, h: 304 },
+  ],
+  rtl: [
+    { key: 'paper', x: 693, y: 220, w: 549, h: 601 },
+    { key: 'label', x: 262, y: 275, w: 393, h: 407 },
+    { key: 'ribbon', x: 618, y: 647, w: 488, h: 370 },
+    { key: 'blue', x: 309, y: 720, w: 294, h: 309 },
+  ],
+};
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+
 const stepImages = ['/images/plus/steps/choose.jpg', '/images/plus/steps/send.jpg', '/images/plus/steps/deliver.jpg'];
 
 export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
@@ -66,6 +86,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
     return { ind, items: [...picked, ...fill], picks: picked.length, total: products.filter((p) => p.industries.includes(ind.slug)).length };
   });
 
+  const heroDir = lang === 'ar' ? 'rtl' : 'ltr';
   const arrow = <Arrow />;
   const bulkHref = `${localePath(lang, '/contactus')}?type=bulk`;
   const trustIcons = [Calendar, Truck, Leaf, Shield];
@@ -75,11 +96,20 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
     <>
       {/* ---------- Hero ---------- */}
       <section className={home.hero} aria-labelledby="hero-title">
-        {/* Background photo drifts slower than the page (parallax). Arabic gets its own shot with the products on
-            the left, so the copy has room on the right and the printed logos still read the right way round. */}
+        {/* Background photo drifts slower than the page (parallax), and each product floats on its own inside it.
+            Arabic gets its own shot with the products on the left, so the copy has room on the right and the
+            printed logos still read the right way round. */}
         <div className={home.heroMedia}>
           <div className={home.heroLayer} data-parallax="0.28">
-            <Image className={home.heroImage} src={lang === 'ar' ? '/images/plus/hero-rolls-rtl.jpg' : '/images/plus/hero-rolls.jpg'} alt={h.heroAlt} fill preload sizes="100vw" />
+            <div className={home.heroStage} role="img" aria-label={h.heroAlt}>
+              <Image className={home.heroImage} src={`/images/plus/hero/plate-${heroDir}.jpg`} alt="" fill preload sizes="(max-width: 760px) 140vw, 100vw" />
+              {heroLayers[heroDir].map(({ key, x, y, w, h: ht }) => (
+                <span key={key} className={home.heroFloat} data-float={key} style={{ left: pct(x, HERO.w), top: pct(y, HERO.h), width: pct(w, HERO.w), height: pct(ht, HERO.h) }}>
+                  <Image src={`/images/plus/hero/${key}-${heroDir}.webp`} alt="" fill loading="eager"
+                    sizes={`(max-width: 760px) ${Math.ceil((w / HERO.w) * 140)}vw, ${Math.ceil((w / HERO.w) * 100)}vw`} />
+                </span>
+              ))}
+            </div>
           </div>
         </div>
         <div className={`${ui.container} ${home.heroInner}`}>
@@ -152,7 +182,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
                     </div>
                     <span className={range.go} aria-hidden="true">{arrow}</span>
                     <span className={range.art} aria-hidden="true">
-                      <Image src={`/images/plus/categories/${key}.jpg`} alt="" fill sizes="(max-width: 600px) 60vw, 280px" />
+                      <Image src={`/images/plus/categories/${key}.webp`} alt="" fill sizes="(max-width: 600px) 60vw, 280px" />
                     </span>
                   </Link>
                 </li>
@@ -259,24 +289,25 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
           <h2 id="clients-title" data-reveal>{h.clients.title}</h2>
         </div>
         <div className={home.marquee} data-reveal="fade">
-          {plusConfig.clients.map((row, r) => (
-            <div key={r} className={home.marqueeRow} data-dir={r % 2 ? 'reverse' : undefined}>
-              {/* The row is drawn twice so the loop is seamless; the copy is hidden from assistive tech. */}
-              {[0, 1].map((copy) => (
-                <ul key={copy} className={home.logoTrack} aria-hidden={copy === 1 || undefined}>
-                  {row.map((c) => {
-                    const ar = c.w / c.h;
-                    const height = Math.round(Math.min(60, Math.max(26, 50 / ar ** 0.45)));
-                    return (
-                      <li key={c.file} className={home.logoTile}>
-                        <Image src={`/images/clients/${c.file}.png`} alt={copy === 0 ? c.name : ''} width={Math.round(height * ar)} height={height} sizes={`${Math.round(height * ar * 2)}px`} />
-                      </li>
-                    );
-                  })}
-                </ul>
-              ))}
-            </div>
-          ))}
+          {/* One continuous line of every client. The set is drawn twice and slides by exactly one set's width,
+              so the loop has no seam; the copy is hidden from assistive tech. Logos load up front so none pops
+              in late as the copy comes round. */}
+          <div className={home.marqueeRow}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} className={home.logoTrack} aria-hidden={copy === 1 || undefined}>
+                {plusConfig.clients.flat().map((c) => {
+                  const ar = c.w / c.h;
+                  // wide logos get less height, tall ones are capped so every logo sits level on the line
+                  const height = Math.round(Math.min(46, Math.max(26, 50 / ar ** 0.45)));
+                  return (
+                    <li key={c.file} className={home.logoTile}>
+                      <Image src={`/images/clients/${c.file}.png`} alt={copy === 0 ? c.name : ''} width={Math.round(height * ar)} height={height} loading="eager" sizes={`${Math.round(height * ar * 2)}px`} />
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
         </div>
       </section>
 

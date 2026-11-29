@@ -6,14 +6,37 @@
 .heroMedia { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 /* The photo drifts down as the page scrolls (data-parallax); by the time it has moved further than this
    small overhang, the top of the hero is already under the sticky header, so no edge ever shows. */
-.heroLayer { position: absolute; inset: -8% 0 0; }
-.heroImage { object-fit: cover; object-position: 80% 50%; }
+.heroLayer { position: absolute; inset: -8% 0 0; container-type: size; }
+/* The still life keeps its 2400×1357 proportions and covers the layer (like object-fit: cover, anchored at
+   --hx/--hy), so the cut-out products always sit exactly on their spot in the backdrop. */
+.heroStage {
+  --ar: 1.76861; --hx: .8; --hy: .5;
+  --sw: max(100cqw, 100cqh * var(--ar)); --sh: calc(var(--sw) / var(--ar));
+  position: absolute; width: var(--sw); height: var(--sh);
+  left: calc((100cqw - var(--sw)) * var(--hx)); top: calc((100cqh - var(--sh)) * var(--hy));
+}
+.heroImage { object-fit: cover; }
+:global([dir='rtl']) .heroStage { --hx: .2; }
+/* Each product floats on its own: a slow bob on the wrapper, a sway and tilt on the image, every one with its
+   own timing so the group never moves in step. They rise from where they sit in the photo, never sink into it. */
+.heroFloat { position: absolute; }
+.heroFloat img { object-fit: contain; }
+.heroFloat[data-float='paper'] { --fy: -3.8%; --d: 5.2s; --fx: 2.2%; --fr: -2.6deg; --d2: 7.2s; --t: -1.2s; }
+.heroFloat[data-float='label'] { --fy: -5.2%; --d: 4.6s; --fx: -3%; --fr: 3.4deg; --d2: 6.4s; --t: -3.1s; }
+.heroFloat[data-float='ribbon'] { --fy: -4.4%; --d: 6s; --fx: 2%; --fr: 2deg; --d2: 7.8s; --t: -2.2s; }
+.heroFloat[data-float='blue'] { --fy: -5.8%; --d: 4.9s; --fx: 3.2%; --fr: -3.6deg; --d2: 5.8s; --t: -4.4s; }
+@media (prefers-reduced-motion: no-preference) {
+  .heroFloat { animation: heroBob var(--d) ease-in-out var(--t) infinite alternate; will-change: transform; }
+  .heroFloat img { animation: heroSway var(--d2) ease-in-out var(--t) infinite alternate; will-change: transform; }
+}
+@keyframes heroBob { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--fy), 0); } }
+@keyframes heroSway { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(var(--fx), 0, 0) rotate(var(--fr)); } }
+@keyframes heroSwayRtl { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(calc(-1 * var(--fx)), 0, 0) rotate(calc(-1 * var(--fr))); } }
 .hero::before { /* soft wash so the copy stays legible on any width */
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(238, 243, 250, .92) 0%, rgba(238, 243, 250, .7) 32%, rgba(238, 243, 250, 0) 54%);
 }
 :global([dir='rtl']) .hero::before { background: linear-gradient(270deg, rgba(238, 243, 250, .92) 0%, rgba(238, 243, 250, .7) 32%, rgba(238, 243, 250, 0) 54%); }
-:global([dir='rtl']) .heroImage { object-position: 20% 50%; }
 .heroInner { width: 100%; padding-block: 88px 64px; display: grid; gap: 48px; }
 .heroCopy { max-width: 560px; }
 .hero h1 { font-size: clamp(46px, 5.2vw, 78px); line-height: .98; letter-spacing: -.02em; margin: 0 0 22px; text-wrap: balance; }
@@ -119,7 +142,7 @@
 .clients { padding-block: 8px 96px; overflow: hidden; }
 .clients h2 { text-align: center; margin-bottom: 32px; font-size: clamp(24px, 2.4vw, 32px); }
 .marquee {
-  display: grid; gap: 22px; direction: ltr;
+  direction: ltr;
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
 .marqueeRow { display: flex; width: max-content; }
@@ -127,11 +150,10 @@
 .logoTile { flex: none; height: 64px; display: grid; place-items: center; }
 .logoTile img { display: block; width: auto; height: auto; max-height: 100%; object-fit: contain; transform: scale(.78); }
 @media (prefers-reduced-motion: no-preference) {
-  .marqueeRow { animation: marquee 60s linear infinite; }
-  .marqueeRow[data-dir='reverse'] { animation-direction: reverse; animation-duration: 66s; }
+  .marqueeRow { animation: marquee 110s linear infinite; will-change: transform; }
   .marquee:hover .marqueeRow { animation-play-state: paused; }
 }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 /* No motion: one centred, wrapping wall of logos */
 @media (prefers-reduced-motion: reduce) {
   .marquee { mask-image: none; display: flex; flex-wrap: wrap; justify-content: center; padding-inline: 20px; }
@@ -181,8 +203,8 @@
   .hero { display: block; min-height: 0; padding-top: min(62vw, 420px); background: #eef3f8; }
   .heroMedia { inset: 0 0 auto; height: min(62vw, 420px); }
   .heroLayer { inset: -10% 0 0; }
-  .heroImage { object-position: 74% 60%; }
-  :global([dir='rtl']) .heroImage { object-position: 26% 60%; }
+  .heroStage { --hx: .74; --hy: .6; }
+  :global([dir='rtl']) .heroStage { --hx: .26; }
   .hero::before { background: linear-gradient(180deg, rgba(238, 243, 248, 0) 0, rgba(238, 243, 248, 0) min(50vw, 330px), #eef3f8 min(62vw, 420px)); }
   :global([dir='rtl']) .hero::before { background: linear-gradient(180deg, rgba(238, 243, 248, 0) 0, rgba(238, 243, 248, 0) min(50vw, 330px), #eef3f8 min(62vw, 420px)); }
   .heroInner { padding-block: 8px 48px; gap: 32px; }

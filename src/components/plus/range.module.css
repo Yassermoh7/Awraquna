@@ -36,7 +36,7 @@
 .card:nth-child(n + 5) { grid-column: span 4; }
 
 .link {
-  position: relative; isolation: isolate; display: block; height: 252px; overflow: hidden; border-radius: 18px;
+  position: relative; isolation: isolate; display: block; height: 268px; overflow: hidden; border-radius: 18px;
   text-decoration: none; color: var(--ink);
   /* ends in the same blue-grey as the product shots' backdrop, so the shots melt into the card */
   background: radial-gradient(120% 90% at 0% 0%, #f7f9ff 0%, rgba(247, 249, 255, 0) 60%), linear-gradient(180deg, #e6ecfa 0%, #dfe6f7 100%);
@@ -47,7 +47,7 @@
 .link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 .copy { position: relative; z-index: 1; padding: 28px 0 0 24px; max-width: 60%; }
-:global([dir='rtl']) .copy { padding: 28px 24px 0 0; }
+:global([dir='rtl']) .copy { padding: 28px 24px 0 0; max-width: 66%; }
 .card:nth-child(n + 5) .copy { max-width: 50%; }
 .copy h3 {
   font-family: var(--font-sans) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
@@ -65,31 +65,16 @@
 :global([dir='rtl']) .go svg { transform: scaleX(-1); }
 .link:hover .go { background: var(--blue); color: #fff; }
 
-/* Product shot, anchored to the bottom corner; its top and inner edges fade into the card */
-.art {
-  position: absolute; z-index: 0; bottom: 0; inset-inline-end: 0; width: 60%; height: 80%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+/* Product shot (transparent cutout on its podium), anchored to the bottom inline-end corner of the card */
+.art { position: absolute; z-index: 0; bottom: 6px; inset-inline-end: 6px; width: 50%; height: 62%; }
+.art img {
+  object-fit: contain; object-position: 100% 100%; transition: transform .7s var(--ease); transform-origin: 70% 100%;
+  filter: drop-shadow(0 14px 18px rgba(32, 64, 112, .14));
 }
-:global([dir='rtl']) .art {
-  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%);
-  mask-image: linear-gradient(270deg, transparent 0, #000 40%), linear-gradient(180deg, transparent 0, #000 30%);
-}
-.art img { object-fit: contain; object-position: 100% 100%; transition: transform .7s var(--ease); transform-origin: 70% 100%; }
-/* Arabic: the shot sits on the left. Plain shots (rolls, labels, tickets) are mirrored so their soft edge
-   faces the copy; shots carrying lettering or the logo stay as they are and fade on both sides. */
-:global([dir='rtl']) .art img { object-position: 100% 100%; transform: scaleX(-1); transform-origin: 50% 100%; }
-:global([dir='rtl']) .link:hover .art img { transform: scaleX(-1) scale(1.04); }
-:global([dir='rtl']) .card:is([data-card='ribbons'], [data-card='gloves'], [data-card='labelers'], [data-card='badges']) .art img { object-position: 0 100%; transform: none; }
-:global([dir='rtl']) .card:is([data-card='ribbons'], [data-card='gloves'], [data-card='labelers'], [data-card='badges']) .link:hover .art img { transform: scale(1.04); }
-:global([dir='rtl']) .card:is([data-card='ribbons'], [data-card='gloves'], [data-card='labelers'], [data-card='badges']) .art {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 62%, transparent 100%), linear-gradient(180deg, transparent 0, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 62%, transparent 100%), linear-gradient(180deg, transparent 0, #000 30%);
-}
+:global([dir='rtl']) .art img { object-position: 0 100%; transform-origin: 30% 100%; }
 .link:hover .art img { transform: scale(1.04); }
-.card:nth-child(n + 5) .art { width: 56%; height: 94%; }
-.card[data-card='tickets'] .art { height: 62%; width: 64%; }
+.card:nth-child(n + 5) .art { width: 52%; height: 86%; }
+.card[data-card='tickets'] .art { width: 58%; height: 64%; }
 
 @media (max-width: 1100px) {
   .card, .card:nth-child(n + 5) { grid-column: span 6; }
@@ -103,5 +88,5 @@
   .link { height: 210px; }
   .copy { padding: 22px 20px 0; }
   .go { bottom: 20px; inset-inline-start: 20px; }
-  .art, .card:nth-child(n + 5) .art { width: 54%; height: 88%; }
+  .art, .card:nth-child(n + 5) .art { width: 50%; height: 80%; }
 }
