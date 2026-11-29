@@ -244,7 +244,7 @@ const en = {
         { title: 'Local support', text: 'Serving businesses across Saudi Arabia.' },
       ],
     },
-    clients: { title: 'Trusted by businesses *across Saudi Arabia*' },
+    clients: { title: 'Trusted by businesses across Saudi Arabia' },
     sister: {
       tag: 'From the Awraquna family',
       title: 'Protecting your brand? Meet Awraquna Legal Services.',
@@ -777,7 +777,7 @@ const ar: PlusCopy = {
         { title: 'دعم محلي', text: 'نخدم الشركات في جميع أنحاء المملكة.' },
       ],
     },
-    clients: { title: 'موضع ثقة الشركات *في جميع أنحاء المملكة*' },
+    clients: { title: 'موضع ثقة الشركات في جميع أنحاء المملكة' },
     sister: {
       tag: 'من عائلة أوراقنا',
       title: 'تريد حماية علامتك التجارية؟ تعرّف على أوراقنا للخدمات القانونية.',

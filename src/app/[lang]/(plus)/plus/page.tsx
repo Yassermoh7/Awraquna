@@ -256,7 +256,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
       {/* ---------- Clients: two rows of logos drifting in opposite directions ---------- */}
       <section className={home.clients} aria-labelledby="clients-title">
         <div className={ui.container}>
-          <h2 id="clients-title" data-reveal><Rich text={h.clients.title} /></h2>
+          <h2 id="clients-title" data-reveal>{h.clients.title}</h2>
         </div>
         <div className={home.marquee} data-reveal="fade">
           {plusConfig.clients.map((row, r) => (
