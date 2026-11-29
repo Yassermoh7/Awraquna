@@ -79,7 +79,6 @@ export default function PrinterCompat({ product: p, lang }: { product: Product; 
         <p className={styles.checkTitle}><Clipboard />{c.check}</p>
         <ul className={styles.checkList}>
           {checks.map((line) => <li key={line}>{line}</li>)}
-          <li>{c.confirm}</li>
         </ul>
       </div>
     </section>

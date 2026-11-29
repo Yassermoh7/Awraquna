@@ -17,7 +17,7 @@ export default function Footer({ lang, shopLinks }: { lang: Locale; shopLinks: {
         <div className={styles.footerTop}>
           <div className={styles.aboutCol}>
             <Link className={styles.footerLogo} href={plusPath(lang)}>
-              <Image src="/brand/plus-logo.png" alt={site.plus.name} width={86} height={40} style={{ height: 'auto' }} />
+              <Image src="/brand/plus-logo-white.png" alt={site.plus.name} width={128} height={60} />
             </Link>
             <p>{t.about}</p>
           </div>

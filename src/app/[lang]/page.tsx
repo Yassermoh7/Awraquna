@@ -117,7 +117,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promis
     alternates: alternates('/', lang as Locale),
     openGraph: {
       title: t.metaTitle, description: t.metaDescription, type: 'website',
-      locale: lang === 'ar' ? 'ar_SA' : 'en_US', images: ['/images/group/hero-scene.jpg'],
+      locale: lang === 'ar' ? 'ar_SA' : 'en_US', images: ['/images/group/hero-room.jpg'],
     },
   };
 }
@@ -192,7 +192,7 @@ export default async function GroupHome({ params }: PageProps<'/[lang]'>) {
           */}
           <div className={styles.scene} data-scene>
             {/* data-tone-source: the header reads this photo to pick the light or dark logo */}
-            <Image className={styles.sceneBg} src="/images/group/hero-scene.jpg" alt="" fill preload sizes="(max-width: 760px) 200vw, 100vw" data-tone-source="" />
+            <Image className={styles.sceneBg} src="/images/group/hero-room.jpg" alt="" fill preload sizes="(max-width: 760px) 200vw, 100vw" data-tone-source="" />
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>{t.eyebrow}</p>
               <h1 id="hero-title" className={styles.heroTitle}>{t.title}</h1>
@@ -203,7 +203,7 @@ export default async function GroupHome({ params }: PageProps<'/[lang]'>) {
               divisions={divisions}
               copy={{ explore: t.explore, hintScroll: t.hintScroll, hintTouch: t.hintTouch, previewAnnouncement: t.previewAnnouncement }}
             />
-            <Image className={styles.sceneFg} src="/images/group/hero-fg.webp" alt="" width={2048} height={686} sizes="100vw" />
+            <Image className={styles.sceneFg} src="/images/group/hero-room-fg.webp" alt="" width={2048} height={686} sizes="100vw" />
           </div>
         </section>
 

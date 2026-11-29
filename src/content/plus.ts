@@ -198,9 +198,20 @@ const en = {
     ],
     trustLabel: 'Why order from us',
     categories: {
-      eyebrow: 'Shop by category',
-      title: 'Everything your printers and counters need',
-      text: 'Quick access for customers who already know what they need.',
+      eyebrow: 'Product categories',
+      titleA: 'Explore Our ',
+      titleEm: 'Product Range',
+      text: 'Printing and labeling consumables for a wide range of business needs.',
+      viewAll: 'View All Products',
+      cards: {
+        paper: { title: 'Thermal Paper Rolls', text: 'High-quality paper rolls for smooth and consistent printing.' },
+        labels: { title: 'Thermal Label Rolls', text: 'Durable label rolls for accurate and efficient labeling.' },
+        ribbons: { title: 'Thermal Ribbons', text: 'Reliable ribbons for clear, long-lasting prints.' },
+        labelers: { title: 'Labelers', text: 'Handheld labelers for clear and efficient date marking.' },
+        gloves: { title: 'One-Use Gloves', text: 'Hygienic gloves for safe and everyday use.' },
+        badges: { title: 'Event Badges', text: 'Professional badges for events, offices, and visitors.' },
+        tickets: { title: 'Parking Tickets', text: 'Reliable ticket rolls for parking and access control systems.' },
+      },
     },
     industries: {
       eyebrow: 'Shop by industry',
@@ -339,7 +350,6 @@ const en = {
       inkSide: 'Ink side',
       inkOut: 'Out (coated side out)',
       inkIn: 'In (coated side in)',
-      confirm: 'Send your printer model for confirmation.',
     },
   },
 
@@ -705,9 +715,20 @@ const ar: PlusCopy = {
     ],
     trustLabel: 'لماذا تطلب منا',
     categories: {
-      eyebrow: 'تسوّق حسب الفئة',
-      title: 'كل ما تحتاجه طابعاتك ونقاط البيع لديك',
-      text: 'وصول سريع للعملاء الذين يعرفون ما يحتاجونه.',
+      eyebrow: 'فئات المنتجات',
+      titleA: 'استكشف ',
+      titleEm: 'مجموعة منتجاتنا',
+      text: 'مستلزمات طباعة وملصقات لمختلف احتياجات الأعمال.',
+      viewAll: 'عرض كل المنتجات',
+      cards: {
+        paper: { title: 'رولات الورق الحراري', text: 'رولات ورق عالية الجودة لطباعة سلسة وثابتة.' },
+        labels: { title: 'رولات الملصقات الحرارية', text: 'رولات ملصقات متينة لوضع ملصقات بدقة وكفاءة.' },
+        ribbons: { title: 'أشرطة الطباعة الحرارية', text: 'أشرطة موثوقة لطباعة واضحة تدوم طويلًا.' },
+        labelers: { title: 'آلات التسعير والتاريخ', text: 'آلات يدوية لوضع التاريخ والسعر بوضوح وكفاءة.' },
+        gloves: { title: 'قفازات الاستخدام الواحد', text: 'قفازات صحية لاستخدام آمن ويومي.' },
+        badges: { title: 'بطاقات الفعاليات', text: 'بطاقات احترافية للفعاليات والمكاتب والزوار.' },
+        tickets: { title: 'تذاكر المواقف', text: 'رولات تذاكر موثوقة لأنظمة المواقف والتحكم في الدخول.' },
+      },
     },
     industries: {
       eyebrow: 'تسوّق حسب القطاع',
@@ -844,7 +865,6 @@ const ar: PlusCopy = {
       inkSide: 'جهة الحبر',
       inkOut: 'للخارج (الوجه المطلي للخارج)',
       inkIn: 'للداخل (الوجه المطلي للداخل)',
-      confirm: 'أرسل لنا موديل طابعتك للتأكيد.',
     },
   },
 

@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Carousel from '@/components/plus/Carousel';
-import CategoryTile from '@/components/plus/CategoryTile';
 import ProductCard from '@/components/plus/ProductCard';
 import Tabs from '@/components/plus/Tabs';
 import { categoryHref, industryHref, sortProducts, toLocale, widthOf } from '@/components/plus/helpers';
 import { Arrow, Box, Calendar, Cross, Leaf, Pin, Printer, Search, Seal, Shield, Store, Truck, Utensils } from '@/components/plus/icons';
 import home from '@/components/plus/home.module.css';
+import range from '@/components/plus/range.module.css';
 import ui from '@/components/plus/ui.module.css';
 import { getPlusCopy, plusConfig } from '@/content/plus';
 import { commerce } from '@/lib/commerce';
@@ -45,18 +45,17 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
   const top = categories.filter((c) => !c.parent);
   const widths = [...new Set(products.map(widthOf).filter((w): w is string => !!w))].sort((a, b) => Number(a) - Number(b));
 
-  // Every category and sub-category, each top-level one followed by its children.
-  const featuredOrder = [...plusConfig.featuredCategories, ...top.map((c) => c.slug).filter((s) => !plusConfig.featuredCategories.includes(s))];
-  const tiles = featuredOrder.flatMap((slug) => {
-    const c = top.find((x) => x.slug === slug);
-    if (!c) return [];
-    return [c, ...categories.filter((s) => s.parent === c.slug)];
-  }).map((c) => {
-    const items = products.filter((p) => p.category === c.slug || p.subcategory === c.slug);
-    const image = plusConfig.categoryImages[c.slug] ?? items.find((p) => p.images[0])?.images[0] ?? '/images/plus/cat-paper.jpg';
-    const parent = c.parent ? top.find((x) => x.slug === c.parent) : undefined;
-    return { c, count: items.length, image, photo: !!plusConfig.categoryImages[c.slug], parent };
-  }).filter((x) => x.count > 0);
+  // "Explore our product range": the main product families, each with its own product shot.
+  // Parking tickets have no catalogue category yet, so that card asks for a quote instead.
+  const rangeCards = [
+    { key: 'paper', href: categoryHref(lang, 'thermal-paper-rolls-13') },
+    { key: 'labels', href: categoryHref(lang, 'thermal-label-rolls-8') },
+    { key: 'ribbons', href: categoryHref(lang, 'thermal-ribbon-12') },
+    { key: 'labelers', href: categoryHref(lang, 'labelers-23') },
+    { key: 'gloves', href: categoryHref(lang, 'one-use-gloves-11') },
+    { key: 'badges', href: categoryHref(lang, 'event-badge-14') },
+    { key: 'tickets', href: `${localePath(lang, '/contactus')}?type=bulk` },
+  ] as const;
 
   // Best sellers per industry: configured ids first, topped up from the industry if needed
   const bestSets = industries.map((ind) => {
@@ -129,30 +128,36 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
         </ul>
       </section>
 
-      {/* ---------- Categories (scrollable) ---------- */}
-      <section className={ui.section} aria-labelledby="cats-title">
+      {/* ---------- Product range ---------- */}
+      <section className={range.range} aria-labelledby="cats-title">
         <div className={ui.container}>
-          <div className={ui.secHead} data-reveal>
+          <div className={range.head} data-reveal>
             <div>
-              <h2 id="cats-title">{h.categories.title}</h2>
-              <p>{h.categories.text}</p>
+              <p className={range.eyebrow}>{h.categories.eyebrow}</p>
+              <h2 id="cats-title">{h.categories.titleA}<em>{h.categories.titleEm}</em></h2>
+              <p className={range.lead}>{h.categories.text}</p>
             </div>
-            <Link className={ui.linkArrow} href={localePath(lang, '/shop')}>{t.common.viewAll} {arrow}</Link>
+            <Link className={range.viewAll} href={localePath(lang, '/shop')}>{h.categories.viewAll} {arrow}</Link>
           </div>
-          <Carousel label={h.categories.title} prevLabel={t.common.prev} nextLabel={t.common.next}>
-            {tiles.map(({ c, count, image, photo, parent }) => (
-              <CategoryTile
-                key={c.slug}
-                href={categoryHref(lang, c.slug)}
-                title={name(c)}
-                kicker={parent ? name(parent) : undefined}
-                blurb={t.categories[c.slug]?.blurb}
-                count={t.shop.results(count)}
-                image={image}
-                photo={photo}
-              />
-            ))}
-          </Carousel>
+          <ul className={range.grid} data-stagger>
+            {rangeCards.map(({ key, href }) => {
+              const c = h.categories.cards[key];
+              return (
+                <li key={key} className={range.card} data-card={key}>
+                  <Link href={href} className={range.link}>
+                    <div className={range.copy}>
+                      <h3>{c.title}</h3>
+                      <p className={range.text}>{c.text}</p>
+                    </div>
+                    <span className={range.go} aria-hidden="true">{arrow}</span>
+                    <span className={range.art} aria-hidden="true">
+                      <Image src={`/images/plus/categories/${key}.jpg`} alt="" fill sizes="(max-width: 600px) 60vw, 280px" />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
