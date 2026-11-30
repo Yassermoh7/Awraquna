@@ -37,30 +37,31 @@ export default async function NewsPage({ params }: PageProps<'/[lang]/blog'>) {
         </div>
       </section>
       <div className={`${ui.container} ${pages.body}`}>
+        {/* The whole card opens the article: the title link is stretched over it (pages.module.css),
+            so there is one link per card for keyboards and screen readers */}
         <article className={pages.featured} data-reveal>
-          {/* The photo repeats the title link, so it stays out of the tab order */}
-          <Link className={pages.featuredImg} href={postHref(lang, 0)} tabIndex={-1} aria-hidden="true">
+          <div className={pages.featuredImg}>
             <Image src={postImages[0]} alt="" fill sizes="(max-width: 980px) 100vw, 640px" preload />
-          </Link>
+          </div>
           <div className={pages.featuredBody}>
-            <div className={pages.postMeta}><span className={pages.tag}>{featured.tag}</span><span>{featured.date}</span><span>{b.readTime}</span></div>
-            <h2><Link href={postHref(lang, 0)}>{featured.title}</Link></h2>
+            <div className={pages.postMeta}><span className={pages.tag}>{featured.tag}</span><span>{featured.date}</span><span>{featured.read}</span></div>
+            <h2><Link className={pages.cardLink} href={postHref(lang, 0)}>{featured.title}</Link></h2>
             <p>{featured.text}</p>
-            <Link className={ui.linkArrow} href={postHref(lang, 0)} tabIndex={-1} aria-hidden="true">{b.readMore} <Arrow /></Link>
+            <span className={`${ui.linkArrow} ${pages.readMore}`} aria-hidden="true">{b.readMore} <Arrow /></span>
           </div>
         </article>
 
         <div className={pages.posts}>
           {rest.map((post, i) => (
             <article key={post.title} className={pages.post} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
-              <Link className={pages.postImg} href={postHref(lang, i + 1)} tabIndex={-1} aria-hidden="true">
+              <div className={pages.postImg}>
                 <Image src={postImages[i + 1]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" />
-              </Link>
+              </div>
               <div className={pages.postBody}>
                 <div className={pages.postMeta}><span className={pages.tag}>{post.tag}</span><span>{post.date}</span></div>
-                <h2><Link href={postHref(lang, i + 1)}>{post.title}</Link></h2>
+                <h2><Link className={pages.cardLink} href={postHref(lang, i + 1)}>{post.title}</Link></h2>
                 <p>{post.text}</p>
-                <span className={pages.postFoot}>{b.update} · {b.readTime}</span>
+                <span className={pages.postFoot}>{b.update} · {post.read}</span>
               </div>
             </article>
           ))}

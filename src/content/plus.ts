@@ -8,13 +8,6 @@ import type { Locale } from '@/lib/i18n';
 
 /** Language-independent configuration for the Plus pages. */
 export const plusConfig = {
-  /** Product ids (Odoo product.template ids) for the best-seller tabs on /plus. */
-  bestSellers: {
-    'retail-27': [1, 82, 55, 54],
-    'restaurants-26': [47, 81, 54, 282],
-    'logistics-30': [75, 63, 57, 61],
-    'healthcare-31': [60, 64, 78, 46],
-  } as Record<string, number[]>,
   /** Top-level categories featured on the homepage, in order. */
   featuredCategories: ['thermal-paper-rolls-13', 'thermal-label-rolls-8', 'thermal-ribbon-12', 'labelers-23'],
   categoryImages: {
@@ -25,16 +18,17 @@ export const plusConfig = {
     'event-badge-14': '/products/71-1.jpg',
     'one-use-gloves-11': '/products/84-1.jpg',
   } as Record<string, string>,
+  /** One photo per industry, used by "Shop by business area" on /plus and the industry structured data. */
   industryImages: {
-    'retail-27': '/images/plus/industry-retail.png',
-    'restaurants-26': '/images/plus/industry-restaurants.jpg',
+    'retail-27': '/images/plus/business/retail.jpg',
+    'restaurants-26': '/images/plus/business/restaurants.jpg',
     'logistics-30': '/images/plus/industry-logistics.jpg',
-    'healthcare-31': '/images/plus/industry-healthcare.jpg',
+    'healthcare-31': '/images/plus/business/healthcare.jpg',
   } as Record<string, string>,
   /** Pictures for the news posts, in the order the posts appear in the copy (used by /blog and the group /news page). */
-  newsImages: ['/images/plus/news/stock.jpg', '/images/plus/news/fleet.jpg', '/images/plus/news/bpa.jpg', '/images/plus/news/growth.jpg'],
+  newsImages: ['/images/plus/news/growth-counter.jpg', '/images/plus/news/stock.jpg', '/images/plus/news/bpa.jpg', '/images/plus/news/fleet.jpg'],
   /** URL slugs of the news posts (/blog/<slug>), same order as the posts; shared by both languages. */
-  newsSlugs: ['enhanced-stock-availability', 'expanded-delivery-fleet', 'bpa-free-certification', 'operational-growth-ksa'],
+  newsSlugs: ['operational-growth-ksa', 'enhanced-stock-availability', 'bpa-free-certification', 'expanded-delivery-fleet'],
   /** Client logos for "Trusted by businesses across Saudi Arabia" (public/images/clients), shown as one continuous scrolling line (the two groups are joined in order). */
   clients: [
     [
@@ -213,11 +207,17 @@ const en = {
         tickets: { title: 'Parking Tickets', text: 'Reliable ticket rolls for parking and access control systems.' },
       },
     },
-    best: {
-      eyebrow: 'Best sellers',
-      title: 'Most ordered by *businesses like yours*',
-      tabsLabel: 'Industry',
-      browse: 'Browse the full catalogue',
+    business: {
+      eyebrow: 'Industries',
+      titleA: 'Shop by ',
+      titleEm: 'Business Area',
+      text: 'Find the right products for every operational space.',
+      cards: {
+        'retail-27': { title: 'Retail & Supermarkets', text: 'POS receipts & shelf labeling.' },
+        'restaurants-26': { title: 'Restaurants & Food Service', text: 'Order receipts & food prep labels.' },
+        'logistics-30': { title: 'Logistics & Warehousing', text: 'Barcode & shipping labels.' },
+        'healthcare-31': { title: 'Healthcare & Pharmacies', text: 'Prescription & product labeling.' },
+      } as Record<string, { title: string; text: string }>,
     },
     order: {
       eyebrow: 'Ordering for businesses',
@@ -436,7 +436,7 @@ const en = {
       { title: 'Spec consistency', text: 'Uniform, high-quality specifications across batches for stable printing and performance.' },
       { title: 'Business-friendly service', text: 'Responsive support, clear communication and flexible options tailored to your business needs.' },
     ],
-    differentImageAlt: 'An Awraquna Plus truck being loaded with cartons by forklift while a customer checks the order',
+    differentImageAlt: 'An Awraquna Plus delivery van parked outside a warehouse stacked with cartons',
     howTitle: 'How *we work*',
     howText: 'A simple, clear process — from first selection to repeat orders.',
     how: [
@@ -445,7 +445,7 @@ const en = {
       { title: 'Repeatable reordering support', text: 'Standardized specifications simplify procurement and ensure consistent quality across branches.' },
       { title: 'Clear expectations', text: 'Straightforward communication and defined options, so your operations teams know exactly what to expect.' },
     ],
-    howImageAlt: 'A specification checklist for a label roll marked approved, next to label rolls and binders',
+    howImageAlt: 'A warehouse team member checking stock on a tablet between shelves of supplies',
     serveEyebrow: 'Where we serve',
     serveTitleA: 'Serving businesses across the ',
     serveTitleEm: 'Kingdom',
@@ -508,47 +508,121 @@ const en = {
     eyebrow: 'News',
     title: 'News and updates',
     lead: 'Updates on stock, delivery and operations.',
-    readTime: '3 min read',
     update: 'Update',
     readMore: 'Read update',
     by: 'Awraquna team',
     readNext: 'Read *next*',
     share: 'Share',
     allNews: 'All news',
-    ctaTitle: 'Questions about stock or delivery?',
-    ctaText: 'Our team confirms availability, pricing and delivery for your city.',
+    faqTitle: 'Common questions',
+    nextTitle: 'Next steps',
+    ctaText: 'Our team confirms availability, specs and delivery for your city.',
     ctaButton: 'Contact us',
-    // TODO(client): article bodies are drafts written from each post's summary; replace with the original text.
+    ctaShop: 'Shop products',
+    // The four articles from the client's news pages, newest first (same order as plusConfig.newsSlugs and newsImages).
     posts: [
-      { date: '3 May', tag: 'Availability', title: 'Enhanced stock availability', text: 'Maintaining higher levels of thermal label and paper stock to ensure fast fulfillment — especially for recurring business orders.',
+      {
+        date: '18 June 2025', read: '3 min read', tag: 'Operations', focus: 'Riyadh · Jeddah · Dammam',
+        title: 'Operational growth across KSA',
+        text: 'Expansion in supply capacity to support increased demand across retail and logistics sectors — with improvements in restocking coordination and delivery efficiency.',
+        summary: { title: 'What changed?', text: 'We increased operational capacity and tightened internal coordination so orders can be processed and dispatched faster — especially for high-volume business clients.' },
         body: [
-        { p: ['Recurring orders are the backbone of how most of our customers buy. A supermarket chain reorders cashier rolls every week, a warehouse reorders shipping labels with every intake, and a restaurant group needs the same date labels in every branch. When any of those runs short, the counter or the dock slows down.'] },
-        { h: 'What changed', p: ['We now keep higher stock levels of our most-ordered thermal paper rolls and label rolls, so standard sizes are ready to dispatch as soon as an order is confirmed.'], list: ['Deeper stock of common cashier and mada roll sizes', 'More thermal and date-label rolls held on hand', 'Priority on repeat orders from business customers'] },
-        { h: 'What it means for you', p: ['Faster confirmation and dispatch on the items you reorder most, and fewer split deliveries while one size waits to be restocked. If you buy the same items on a schedule, tell us your usual quantities and we will plan stock around them.'] },
-      ] as ArticleSection[],
+          { h: 'Overview', p: ['Over the past quarter, Awraquna has expanded supply and operational readiness across key regions in Saudi Arabia. This update focuses on operational improvements that help procurement teams keep consistent inventory of thermal rolls, labels and related printing supplies.'] },
+          { h: 'What we improved', points: [
+            { b: 'Higher supply availability', t: 'improved procurement planning for common SKUs.' },
+            { b: 'Faster internal dispatch', t: 'tighter picking and packing workflows to shorten processing time.' },
+            { b: 'Better coordination', t: 'clearer confirmations and reorder support for recurring business orders.' },
+          ] },
+          { h: 'What this means for you', p: ['If you reorder the same rolls or labels on a schedule, share your printer model and usage conditions. We’ll recommend consistent specs and help you keep a stable supply without last-minute procurement issues.'] },
+        ],
+        facts: [
+          { k: 'Focus', v: 'Business orders', d: 'Procurement-first handling and clearer confirmations.' },
+          { k: 'Coverage', v: '3 regions', d: 'Riyadh, Jeddah, Dammam (and nearby areas).' },
+          { k: 'Impact', v: 'Faster dispatch', d: 'Reduced processing friction for repeat orders.' },
+        ],
+        faq: [],
+        next: 'For tailored availability updates based on your SKU list, contact our sales team with your typical monthly quantities.',
+        cta: 'Want availability updates tailored to your printer model and use case?',
       },
-      { date: '3 May', tag: 'Logistics', title: 'Expanded delivery fleet', text: 'Added delivery capacity to keep pace with business expansion throughout KSA — supporting faster routes and more consistent dispatch for high-volume customers.',
+      {
+        date: '8 June 2025', read: '2 min read', tag: 'Availability', focus: 'Common SKUs',
+        title: 'Enhanced stock availability',
+        text: 'Maintaining higher levels of thermal label and paper stock to ensure fast fulfillment — especially for recurring business orders.',
+        summary: { title: 'What this update means', text: 'We improved stock planning for fast-moving items so you can reorder confidently without delays.' },
         body: [
-        { p: ['As more businesses across the Kingdom order from us, delivery has to keep up. We have added delivery capacity so orders reach customers on time, including high-volume and multi-branch accounts.'] },
-        { h: 'What changed', p: ['More vehicles and drivers are now on our routes, which lets us run more regular dispatch and plan deliveries around your receiving hours.'], list: ['Additional delivery capacity for high-volume customers', 'More consistent dispatch days for recurring orders', 'Better coordination for deliveries to several branches'] },
-        { h: 'What it means for you', p: ['Shorter waits between confirmation and delivery, and a dispatch rhythm you can plan around. For bulk or recurring orders, our team will confirm the delivery window with you before dispatch.'] },
-      ] as ArticleSection[],
+          { h: 'Overview', p: ['We’ve reinforced inventory levels for high-demand thermal rolls and labeling materials to keep lead times short. This update is most relevant for retailers, logistics teams and warehouses with frequent printing needs.'] },
+          { h: 'What’s now easier', points: [
+            { b: 'Recurring reorders', t: 'smoother restocking for businesses with monthly usage patterns.' },
+            { b: 'Faster fulfillment', t: 'improved readiness for common sizes and materials.' },
+            { b: 'Fewer substitutions', t: 'better availability reduces the need to switch specs.' },
+          ] },
+        ],
+        facts: [
+          { k: 'Focus', v: 'Fast-moving items', d: 'Common roll sizes and label materials.' },
+          { k: 'Support', v: 'Recurring orders', d: 'Procurement-friendly confirmations.' },
+          { k: 'Outcome', v: 'Shorter lead time', d: 'Better readiness for quick dispatch.' },
+        ],
+        faq: [
+          { q: 'Which items are included?', a: 'High-volume thermal rolls and commonly requested label types. Share your printer model for a matching spec recommendation.' },
+          { q: 'Can I request a reserved monthly quantity?', a: 'Yes. If you have predictable consumption, contact sales with your monthly usage and preferred specs.' },
+          { q: 'How do I confirm the exact spec?', a: 'Send your printer model and use case. We’ll confirm roll width, core size and label material fit.' },
+        ],
+        next: 'If you have a recurring order list, send it to our team and we’ll recommend stable specs and help you plan reorders.',
+        cta: 'Want availability updates tailored to your printer model and use case?',
       },
-      { date: '3 May', tag: 'Certification', title: 'New BPA-free certification', text: 'Achieved compliance with BPA-free standards, ensuring safer printing supplies — supporting environmentally conscious business operations.',
+      {
+        date: '22 May 2025', read: '2 min read', tag: 'Certification', focus: 'Compliance',
+        title: 'New BPA-free certification',
+        text: 'Achieved compliance with BPA-free standards, ensuring safer printing supplies — supporting environmentally conscious business operations.',
+        summary: { title: 'What this certification means', text: 'BPA-free materials help reduce exposure concerns for teams handling rolls daily, especially in retail and logistics environments.' },
         body: [
-        { p: ['Thermal paper is handled by cashiers and customers many times a day. Our thermal paper supplies now meet BPA-free standards, so the receipts your team prints are safer to handle.'] },
-        { h: 'Why BPA-free matters', p: ['Some thermal papers use bisphenol A (BPA) in the heat-sensitive coating. BPA-free paper uses alternative developers, reducing contact with the chemical for staff who handle receipts all day and for the customers who take them home.'], list: ['Safer handling for cashiers and staff', 'Supports environmentally conscious operations', 'The same print quality and roll sizes you already use'] },
-        { h: 'Ordering BPA-free rolls', p: ['Ask our team which roll sizes are available in BPA-free paper for your printers. We can share product details for your procurement or compliance records.'] },
-      ] as ArticleSection[],
+          { h: 'Overview', p: ['Awraquna has achieved compliance with BPA-free standards for selected thermal printing supplies. This certification supports safer handling and aligns with procurement requirements for organizations prioritizing compliance and environmental considerations.'] },
+          { h: 'Why it matters', points: [
+            { b: 'Safer handling', t: 'supports teams that frequently handle printed receipts and rolls.' },
+            { b: 'Compliance-friendly', t: 'helps meet procurement requirements for specific industries.' },
+            { b: 'Quality assurance', t: 'maintains print clarity while improving material standards.' },
+          ] },
+        ],
+        facts: [
+          { k: 'Scope', v: 'Selected SKUs', d: 'BPA-free availability depends on roll type and specification.' },
+          { k: 'Best for', v: 'Retail & logistics', d: 'High-frequency handling environments.' },
+          { k: 'Next step', v: 'Spec confirmation', d: 'Share your printer model and use case to match the correct roll.' },
+        ],
+        faq: [
+          { q: 'Are all products BPA-free?', a: 'No. BPA-free applies to selected SKUs. If you share your current roll specs, we can confirm the BPA-free alternative.' },
+          { q: 'Will print quality change?', a: 'Print clarity is maintained. For specific environments (heat, friction), we can recommend the best match.' },
+          { q: 'How can I order BPA-free rolls?', a: 'Contact sales with your preferred specs or printer model. We’ll recommend an approved BPA-free option.' },
+        ],
+        next: 'If your procurement requires BPA-free materials, share your printer model and typical monthly quantities. We’ll recommend consistent specs and help streamline recurring reorders.',
+        cta: 'Need BPA-free options for your printer model?',
       },
-      { date: '29 Apr', tag: 'Operations', title: 'Operational growth across KSA', text: 'Expansion in supply capacity to support increased demand across retail and logistics sectors — with improvements in restocking coordination and delivery efficiency.',
+      {
+        date: '5 May 2025', read: '2 min read', tag: 'Logistics', focus: 'Faster routes',
+        title: 'Expanded delivery fleet',
+        text: 'Added delivery capacity to keep pace with business expansion throughout KSA — supporting faster routes and more consistent dispatch for high-volume customers.',
+        summary: { title: 'What’s new?', text: 'We expanded delivery capacity to reduce delays and support steadier fulfillment across key cities.' },
         body: [
-        { p: ['Demand for thermal paper, labels and ribbons keeps growing across retail and logistics. We have expanded our supply capacity to keep pace, and improved how we coordinate restocking and delivery.'] },
-        { h: 'What changed', list: ['Larger supply capacity for our core product lines', 'Closer restocking coordination for recurring customers', 'More efficient routing and delivery planning'] },
-        { h: 'What it means for you', p: ['More reliable availability as your business grows, whether you are adding branches, increasing volumes or standardising supplies across sites. Talk to our team about a restocking plan that fits your operation.'] },
-      ] as ArticleSection[],
+          { h: 'Overview', p: ['To support growing demand across Saudi Arabia, Awraquna has expanded its delivery fleet and improved route coordination. This update focuses on increasing dispatch consistency for business clients with frequent reorder schedules.'] },
+          { h: 'What improves for customers', points: [
+            { b: 'Better delivery consistency', t: 'more capacity helps prevent bottlenecks during peak periods.' },
+            { b: 'Improved route coverage', t: 'faster delivery to major cities and nearby areas.' },
+            { b: 'More predictable restocking', t: 'smoother planning for recurring supply orders.' },
+          ] },
+        ],
+        facts: [
+          { k: 'Primary city', v: 'Riyadh', d: 'Faster dispatch planning and better weekly reliability.' },
+          { k: 'Primary city', v: 'Jeddah', d: 'Expanded capacity for frequent business reorders.' },
+          { k: 'Primary city', v: 'Dammam', d: 'More consistent routing and shorter lead times.' },
+        ],
+        faq: [
+          { q: 'Does this change delivery pricing?', a: 'Pricing depends on location and order size. Contact sales to confirm delivery options for your city.' },
+          { q: 'Can we schedule recurring deliveries?', a: 'Yes. If you have stable monthly usage, we can support a reorder schedule and delivery plan.' },
+          { q: 'Which items are most supported by the upgrade?', a: 'Fast-moving thermal rolls, labels and related consumables — especially for business clients.' },
+        ],
+        next: 'If your team needs consistent weekly or monthly restocking, share your SKU list and typical quantities. We’ll help you set a smoother delivery plan.',
+        cta: 'Want a delivery plan for your recurring orders?',
       },
-    ],
+    ] as ArticlePost[],
     quickTitle: 'Quick updates',
     quickText: 'Short notes on availability and small operational changes.',
     quick: [
@@ -598,8 +672,18 @@ const en = {
 };
 
 export type PlusCopy = typeof en;
-/** One block of a news article: optional heading, paragraphs and a bullet list. */
-export type ArticleSection = { h?: string; p?: string[]; list?: string[] };
+/** One block of a news article: optional heading, paragraphs, a plain bullet list, or bullets with a bold lead-in. */
+export type ArticleSection = { h?: string; p?: string[]; list?: string[]; points?: { b: string; t: string }[] };
+/** A news article. `summary` is the callout at the top, `facts` the three highlight tiles, `cta` the closing question. */
+export type ArticlePost = {
+  date: string; read: string; tag: string; focus: string; title: string; text: string;
+  summary: { title: string; text: string };
+  body: ArticleSection[];
+  facts: { k: string; v: string; d: string }[];
+  faq: { q: string; a: string }[];
+  next: string;
+  cta: string;
+};
 
 const ar: PlusCopy = {
   brand: 'أوراقنا بلس',
@@ -746,11 +830,17 @@ const ar: PlusCopy = {
         tickets: { title: 'تذاكر المواقف', text: 'رولات تذاكر موثوقة لأنظمة المواقف والتحكم في الدخول.' },
       },
     },
-    best: {
-      eyebrow: 'الأكثر مبيعًا',
-      title: 'الأكثر طلبًا من *شركات مثل شركتك*',
-      tabsLabel: 'القطاع',
-      browse: 'تصفّح الكتالوج الكامل',
+    business: {
+      eyebrow: 'القطاعات',
+      titleA: 'تسوّق حسب ',
+      titleEm: 'مجال عملك',
+      text: 'اعثر على المنتجات المناسبة لكل مساحة تشغيلية.',
+      cards: {
+        'retail-27': { title: 'التجزئة والسوبرماركت', text: 'إيصالات نقاط البيع وملصقات الأرفف.' },
+        'restaurants-26': { title: 'المطاعم وخدمات الطعام', text: 'إيصالات الطلبات وملصقات تحضير الطعام.' },
+        'logistics-30': { title: 'الخدمات اللوجستية والمستودعات', text: 'ملصقات الباركود والشحن.' },
+        'healthcare-31': { title: 'الرعاية الصحية والصيدليات', text: 'ملصقات الوصفات الطبية والمنتجات.' },
+      },
     },
     order: {
       eyebrow: 'الطلب للشركات',
@@ -967,7 +1057,7 @@ const ar: PlusCopy = {
       { title: 'ثبات المواصفات', text: 'مواصفات موحّدة وعالية الجودة بين الدفعات لطباعة وأداء مستقرين.' },
       { title: 'خدمة تناسب الشركات', text: 'دعم سريع وتواصل واضح وخيارات مرنة تناسب احتياجات أعمالك.' },
     ],
-    differentImageAlt: 'شاحنة أوراقنا بلس يتم تحميلها بالكراتين بواسطة رافعة شوكية بينما يتحقق عميل من الطلب',
+    differentImageAlt: 'شاحنة توصيل أوراقنا بلس أمام مستودع مليء بالكراتين',
     howTitle: 'كيف *نعمل*',
     howText: 'خطوات بسيطة وواضحة — من الاختيار الأول إلى الطلبات المتكررة.',
     how: [
@@ -976,7 +1066,7 @@ const ar: PlusCopy = {
       { title: 'دعم إعادة الطلب المتكرر', text: 'مواصفات موحّدة تبسّط المشتريات وتضمن جودة ثابتة في جميع الفروع.' },
       { title: 'توقعات واضحة', text: 'تواصل مباشر وخيارات محددة، ليعرف فريق التشغيل لديك ما يمكن توقعه بالضبط.' },
     ],
-    howImageAlt: 'قائمة فحص مواصفات لرول ملصقات معتمدة بجانب رولات ملصقات وملفات',
+    howImageAlt: 'موظفة في المستودع تراجع المخزون على جهاز لوحي بين رفوف المستلزمات',
     serveEyebrow: 'أين نخدم',
     serveTitleA: 'نخدم الشركات في جميع أنحاء ',
     serveTitleEm: 'المملكة',
@@ -1039,44 +1129,118 @@ const ar: PlusCopy = {
     eyebrow: 'الأخبار',
     title: 'الأخبار والمستجدات',
     lead: 'مستجدات حول المخزون والتوصيل والعمليات.',
-    readTime: 'قراءة في 3 دقائق',
     update: 'تحديث',
     readMore: 'اقرأ التحديث',
     by: 'فريق أوراقنا',
     readNext: 'اقرأ *أيضًا*',
     share: 'مشاركة',
     allNews: 'كل الأخبار',
-    ctaTitle: 'لديك سؤال عن المخزون أو التوصيل؟',
-    ctaText: 'يؤكد فريقنا التوفر والأسعار والتوصيل إلى مدينتك.',
+    faqTitle: 'أسئلة شائعة',
+    nextTitle: 'الخطوات التالية',
+    ctaText: 'يؤكد فريقنا التوفر والمواصفات والتوصيل إلى مدينتك.',
     ctaButton: 'تواصل معنا',
+    ctaShop: 'تسوّق المنتجات',
     posts: [
-      { date: '3 مايو', tag: 'التوفر', title: 'تعزيز توفر المخزون', text: 'نحافظ على مستويات أعلى من مخزون الملصقات والورق الحراري لضمان سرعة تلبية الطلبات — خاصة طلبات الشركات المتكررة.',
+      {
+        date: '18 يونيو 2025', read: 'قراءة في 3 دقائق', tag: 'العمليات', focus: 'الرياض · جدة · الدمام',
+        title: 'نمو تشغيلي في جميع أنحاء المملكة',
+        text: 'توسعة في سعة التوريد لتلبية الطلب المتزايد في قطاعي التجزئة والخدمات اللوجستية — مع تحسينات في تنسيق إعادة التخزين وكفاءة التوصيل.',
+        summary: { title: 'ما الذي تغيّر؟', text: 'رفعنا طاقتنا التشغيلية وأحكمنا التنسيق الداخلي لتُعالَج الطلبات وتُرسَل بشكل أسرع — خاصة لعملاء الشركات ذوي الكميات الكبيرة.' },
         body: [
-        { p: ['تمثل الطلبات المتكررة أساس طريقة شراء معظم عملائنا؛ فسلسلة المتاجر تعيد طلب رولات الكاشير كل أسبوع، والمستودع يعيد طلب ملصقات الشحن مع كل دفعة استلام، ومجموعة المطاعم تحتاج ملصقات التاريخ نفسها في كل فرع. وعندما ينفد أي منها يتباطأ العمل عند منضدة الدفع أو رصيف التحميل.'] },
-        { h: 'ما الذي تغيّر', p: ['نحتفظ الآن بمستويات مخزون أعلى من أكثر رولات الورق الحراري ورولات الملصقات طلبًا، لتكون المقاسات القياسية جاهزة للإرسال فور تأكيد الطلب.'], list: ['مخزون أكبر من مقاسات رولات الكاشير ومدى الشائعة', 'كميات أكبر من رولات الملصقات الحرارية وملصقات التاريخ', 'أولوية للطلبات المتكررة من الشركات'] },
-        { h: 'ماذا يعني ذلك لك', p: ['تأكيد وإرسال أسرع للمنتجات التي تعيد طلبها باستمرار، وتقليل الشحنات المجزأة بانتظار إعادة تخزين مقاس معين. إن كنت تشتري المنتجات نفسها بشكل دوري، أخبرنا بكمياتك المعتادة لنخطط المخزون على أساسها.'] },
-      ],
+          { h: 'نظرة عامة', p: ['خلال الربع الماضي، وسّعت أوراقنا جاهزيتها في التوريد والتشغيل في المناطق الرئيسية بالمملكة. ويركّز هذا التحديث على تحسينات تشغيلية تساعد فرق المشتريات على الحفاظ على مخزون ثابت من الرولات الحرارية والملصقات ومستلزمات الطباعة المرتبطة بها.'] },
+          { h: 'ما الذي حسّنّاه', points: [
+            { b: 'توفر أعلى في التوريد', t: 'تخطيط مشتريات أفضل للأصناف الشائعة.' },
+            { b: 'إرسال داخلي أسرع', t: 'إجراءات تجهيز وتغليف أدق لتقليص وقت المعالجة.' },
+            { b: 'تنسيق أفضل', t: 'تأكيدات أوضح ودعم لإعادة الطلب في طلبات الشركات المتكررة.' },
+          ] },
+          { h: 'ماذا يعني ذلك لك', p: ['إن كنت تعيد طلب الرولات أو الملصقات نفسها بشكل دوري، شاركنا طراز طابعتك وظروف الاستخدام. وسنوصي بمواصفات ثابتة ونساعدك على الحفاظ على إمداد مستقر دون مشكلات شراء في اللحظة الأخيرة.'] },
+        ],
+        facts: [
+          { k: 'التركيز', v: 'طلبات الشركات', d: 'معالجة تضع المشتريات أولًا وتأكيدات أوضح.' },
+          { k: 'التغطية', v: '3 مناطق', d: 'الرياض وجدة والدمام (والمناطق المجاورة).' },
+          { k: 'الأثر', v: 'إرسال أسرع', d: 'معالجة أسلس للطلبات المتكررة.' },
+        ],
+        faq: [],
+        next: 'للحصول على تحديثات توفر مخصّصة حسب قائمة أصنافك، تواصل مع فريق المبيعات وأخبرنا بكمياتك الشهرية المعتادة.',
+        cta: 'تريد تحديثات توفر مخصّصة لطراز طابعتك واستخدامك؟',
       },
-      { date: '3 مايو', tag: 'الخدمات اللوجستية', title: 'توسيع أسطول التوصيل', text: 'أضفنا سعة توصيل لمواكبة توسع الأعمال في جميع أنحاء المملكة — بما يدعم مسارات أسرع وإرسالًا أكثر انتظامًا لعملاء الكميات الكبيرة.',
+      {
+        date: '8 يونيو 2025', read: 'قراءة في دقيقتين', tag: 'التوفر', focus: 'الأصناف الشائعة',
+        title: 'تعزيز توفر المخزون',
+        text: 'نحافظ على مستويات أعلى من مخزون الملصقات والورق الحراري لضمان سرعة تلبية الطلبات — خاصة طلبات الشركات المتكررة.',
+        summary: { title: 'ماذا يعني هذا التحديث', text: 'حسّنّا تخطيط المخزون للأصناف سريعة الحركة لتعيد الطلب بثقة ودون تأخير.' },
         body: [
-        { p: ['مع تزايد عدد الشركات التي تطلب منا في جميع أنحاء المملكة، كان لا بد أن يواكب التوصيل هذا النمو. لذلك أضفنا سعة توصيل لتصل الطلبات إلى العملاء في موعدها، بما في ذلك حسابات الكميات الكبيرة والفروع المتعددة.'] },
-        { h: 'ما الذي تغيّر', p: ['أصبح لدينا المزيد من المركبات والسائقين على مساراتنا، مما يتيح إرسالًا أكثر انتظامًا وتخطيط التوصيل وفق أوقات الاستلام لديك.'], list: ['سعة توصيل إضافية لعملاء الكميات الكبيرة', 'أيام إرسال أكثر انتظامًا للطلبات المتكررة', 'تنسيق أفضل للتوصيل إلى عدة فروع'] },
-        { h: 'ماذا يعني ذلك لك', p: ['انتظار أقل بين تأكيد الطلب والتوصيل، وإيقاع إرسال يمكنك التخطيط حوله. وفي الطلبات الكبيرة أو المتكررة، يؤكد فريقنا موعد التوصيل معك قبل الإرسال.'] },
-      ],
+          { h: 'نظرة عامة', p: ['عزّزنا مستويات المخزون للرولات الحرارية ومواد الملصقات الأكثر طلبًا لنُبقي مدد التوريد قصيرة. ويهمّ هذا التحديث بشكل خاص متاجر التجزئة وفرق الخدمات اللوجستية والمستودعات ذات احتياجات الطباعة المتكررة.'] },
+          { h: 'ما الذي أصبح أسهل', points: [
+            { b: 'إعادة الطلب الدورية', t: 'إعادة تخزين أسلس للشركات ذات الاستهلاك الشهري المنتظم.' },
+            { b: 'تلبية أسرع للطلبات', t: 'جاهزية أعلى للمقاسات والخامات الشائعة.' },
+            { b: 'بدائل أقل', t: 'التوفر الأفضل يقلّل الحاجة إلى تغيير المواصفات.' },
+          ] },
+        ],
+        facts: [
+          { k: 'التركيز', v: 'الأصناف سريعة الحركة', d: 'مقاسات الرولات الشائعة وخامات الملصقات.' },
+          { k: 'الدعم', v: 'الطلبات المتكررة', d: 'تأكيدات تناسب إجراءات المشتريات.' },
+          { k: 'النتيجة', v: 'مدة توريد أقصر', d: 'جاهزية أعلى للإرسال السريع.' },
+        ],
+        faq: [
+          { q: 'ما الأصناف المشمولة؟', a: 'الرولات الحرارية عالية الاستهلاك وأنواع الملصقات الأكثر طلبًا. شاركنا طراز طابعتك لنوصي بالمواصفات المناسبة.' },
+          { q: 'هل يمكنني حجز كمية شهرية؟', a: 'نعم. إن كان استهلاكك متوقعًا، تواصل مع المبيعات وأخبرنا باستهلاكك الشهري والمواصفات المفضّلة.' },
+          { q: 'كيف أتأكد من المواصفات الدقيقة؟', a: 'أرسل لنا طراز طابعتك وطريقة الاستخدام، وسنؤكد عرض الرول وقطر اللب ونوع خامة الملصق المناسبة.' },
+        ],
+        next: 'إن كانت لديك قائمة طلبات متكررة، أرسلها إلى فريقنا وسنوصي بمواصفات ثابتة ونساعدك في تخطيط إعادة الطلب.',
+        cta: 'تريد تحديثات توفر مخصّصة لطراز طابعتك واستخدامك؟',
       },
-      { date: '3 مايو', tag: 'الشهادات', title: 'شهادة جديدة للخلو من BPA', text: 'حققنا الامتثال لمعايير الخلو من BPA بما يضمن مستلزمات طباعة أكثر أمانًا — دعمًا للعمليات التجارية المراعية للبيئة.',
+      {
+        date: '22 مايو 2025', read: 'قراءة في دقيقتين', tag: 'الشهادات', focus: 'الامتثال',
+        title: 'شهادة جديدة للخلو من BPA',
+        text: 'حققنا الامتثال لمعايير الخلو من BPA بما يضمن مستلزمات طباعة أكثر أمانًا — دعمًا للعمليات التجارية المراعية للبيئة.',
+        summary: { title: 'ماذا تعني هذه الشهادة', text: 'تساعد الخامات الخالية من BPA على تقليل مخاوف التعرّض لدى الفرق التي تتعامل مع الرولات يوميًا، خاصة في بيئات التجزئة والخدمات اللوجستية.' },
         body: [
-        { p: ['يتعامل الكاشير والعملاء مع الورق الحراري مرات عديدة يوميًا. وأصبحت مستلزمات الورق الحراري لدينا متوافقة مع معايير الخلو من BPA، لتكون الإيصالات التي يطبعها فريقك أكثر أمانًا في التداول.'] },
-        { h: 'لماذا يهم الخلو من BPA', p: ['تستخدم بعض أنواع الورق الحراري مادة البيسفينول أ (BPA) في الطبقة الحساسة للحرارة. أما الورق الخالي منها فيعتمد على مواد بديلة، مما يقلل التعرض لهذه المادة لدى الموظفين الذين يتعاملون مع الإيصالات طوال اليوم والعملاء الذين يأخذونها.'], list: ['تداول أكثر أمانًا للكاشير والموظفين', 'دعم للعمليات المراعية للبيئة', 'جودة الطباعة ومقاسات الرولات نفسها التي تستخدمها'] },
-        { h: 'طلب رولات خالية من BPA', p: ['اسأل فريقنا عن المقاسات المتوفرة بورق خالٍ من BPA لطابعاتك، ويمكننا تزويدك بتفاصيل المنتج لسجلات المشتريات أو الامتثال لديك.'] },
-      ],
+          { h: 'نظرة عامة', p: ['حققت أوراقنا الامتثال لمعايير الخلو من BPA في مجموعة مختارة من مستلزمات الطباعة الحرارية. وتدعم هذه الشهادة تعاملًا أكثر أمانًا، وتتوافق مع متطلبات المشتريات لدى الجهات التي تولي الامتثال والاعتبارات البيئية أولوية.'] },
+          { h: 'لماذا يهم ذلك', points: [
+            { b: 'تعامل أكثر أمانًا', t: 'يدعم الفرق التي تتعامل باستمرار مع الإيصالات المطبوعة والرولات.' },
+            { b: 'متوافق مع متطلبات الامتثال', t: 'يساعد على استيفاء متطلبات المشتريات في قطاعات محددة.' },
+            { b: 'ضمان الجودة', t: 'يحافظ على وضوح الطباعة مع رفع معايير الخامات.' },
+          ] },
+        ],
+        facts: [
+          { k: 'النطاق', v: 'أصناف مختارة', d: 'يعتمد توفر الخيار الخالي من BPA على نوع الرول ومواصفاته.' },
+          { k: 'الأنسب لـ', v: 'التجزئة واللوجستيات', d: 'البيئات التي يكثر فيها التعامل مع الإيصالات.' },
+          { k: 'الخطوة التالية', v: 'تأكيد المواصفات', d: 'شاركنا طراز طابعتك واستخدامك لنطابق الرول الصحيح.' },
+        ],
+        faq: [
+          { q: 'هل جميع المنتجات خالية من BPA؟', a: 'لا. ينطبق الخلو من BPA على أصناف مختارة. شاركنا مواصفات رولاتك الحالية لنؤكد لك البديل الخالي من BPA.' },
+          { q: 'هل ستتغير جودة الطباعة؟', a: 'يبقى وضوح الطباعة كما هو. وللبيئات الخاصة (الحرارة أو الاحتكاك) نوصي لك بالخيار الأنسب.' },
+          { q: 'كيف أطلب رولات خالية من BPA؟', a: 'تواصل مع المبيعات وأخبرنا بالمواصفات المفضّلة أو طراز طابعتك، وسنوصي بخيار معتمد خالٍ من BPA.' },
+        ],
+        next: 'إن كانت مشترياتك تتطلب خامات خالية من BPA، شاركنا طراز طابعتك وكمياتك الشهرية المعتادة، وسنوصي بمواصفات ثابتة ونسهّل إعادة الطلب الدورية.',
+        cta: 'تحتاج خيارات خالية من BPA لطراز طابعتك؟',
       },
-      { date: '29 أبريل', tag: 'العمليات', title: 'نمو تشغيلي في جميع أنحاء المملكة', text: 'توسعة في سعة التوريد لتلبية الطلب المتزايد في قطاعي التجزئة والخدمات اللوجستية — مع تحسينات في تنسيق إعادة التخزين وكفاءة التوصيل.',
+      {
+        date: '5 مايو 2025', read: 'قراءة في دقيقتين', tag: 'الخدمات اللوجستية', focus: 'مسارات أسرع',
+        title: 'توسيع أسطول التوصيل',
+        text: 'أضفنا سعة توصيل لمواكبة توسع الأعمال في جميع أنحاء المملكة — بما يدعم مسارات أسرع وإرسالًا أكثر انتظامًا لعملاء الكميات الكبيرة.',
+        summary: { title: 'ما الجديد؟', text: 'وسّعنا سعة التوصيل لتقليل التأخير ودعم تلبية أكثر انتظامًا للطلبات في المدن الرئيسية.' },
         body: [
-        { p: ['يتزايد الطلب على الورق الحراري والملصقات وأشرطة الطباعة في قطاعي التجزئة والخدمات اللوجستية. وقد وسّعنا سعة التوريد لمواكبة ذلك، وحسّنا تنسيق إعادة التخزين والتوصيل.'] },
-        { h: 'ما الذي تغيّر', list: ['سعة توريد أكبر لخطوط منتجاتنا الأساسية', 'تنسيق أوثق لإعادة التخزين للعملاء المتكررين', 'تخطيط أكثر كفاءة للمسارات والتوصيل'] },
-        { h: 'ماذا يعني ذلك لك', p: ['توفر أكثر موثوقية مع نمو أعمالك، سواء كنت تضيف فروعًا أو تزيد الكميات أو توحّد المستلزمات بين المواقع. تحدث مع فريقنا عن خطة إعادة تخزين تناسب عملياتك.'] },
-      ],
+          { h: 'نظرة عامة', p: ['لمواكبة الطلب المتنامي في المملكة، وسّعت أوراقنا أسطول التوصيل وحسّنت تنسيق المسارات. ويركّز هذا التحديث على رفع انتظام الإرسال لعملاء الشركات الذين يعيدون الطلب بشكل متكرر.'] },
+          { h: 'ما الذي يتحسّن للعملاء', points: [
+            { b: 'انتظام أفضل في التوصيل', t: 'السعة الإضافية تمنع الاختناقات في أوقات الذروة.' },
+            { b: 'تغطية أوسع للمسارات', t: 'توصيل أسرع إلى المدن الرئيسية والمناطق المجاورة.' },
+            { b: 'إعادة تخزين أوضح توقعًا', t: 'تخطيط أسلس لطلبات التوريد المتكررة.' },
+          ] },
+        ],
+        facts: [
+          { k: 'مدينة رئيسية', v: 'الرياض', d: 'تخطيط إرسال أسرع وموثوقية أسبوعية أعلى.' },
+          { k: 'مدينة رئيسية', v: 'جدة', d: 'سعة أكبر لطلبات الشركات المتكررة.' },
+          { k: 'مدينة رئيسية', v: 'الدمام', d: 'مسارات أكثر انتظامًا ومدد توريد أقصر.' },
+        ],
+        faq: [
+          { q: 'هل يغيّر ذلك أسعار التوصيل؟', a: 'تعتمد الأسعار على الموقع وحجم الطلب. تواصل مع المبيعات لتأكيد خيارات التوصيل إلى مدينتك.' },
+          { q: 'هل يمكن جدولة توصيلات دورية؟', a: 'نعم. إن كان استهلاكك الشهري ثابتًا، يمكننا دعم جدول لإعادة الطلب وخطة توصيل.' },
+          { q: 'ما الأصناف الأكثر استفادة من هذا التطوير؟', a: 'الرولات الحرارية سريعة الحركة والملصقات والمستهلكات المرتبطة بها — خاصة لعملاء الشركات.' },
+        ],
+        next: 'إن كان فريقك يحتاج إعادة تخزين أسبوعية أو شهرية منتظمة، شاركنا قائمة أصنافك وكمياتك المعتادة، وسنساعدك على وضع خطة توصيل أسلس.',
+        cta: 'تريد خطة توصيل لطلباتك المتكررة؟',
       },
     ],
     quickTitle: 'تحديثات سريعة',

@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import Carousel from '@/components/plus/Carousel';
-import ProductCard from '@/components/plus/ProductCard';
-import Tabs from '@/components/plus/Tabs';
-import { categoryHref, sortProducts, toLocale, widthOf } from '@/components/plus/helpers';
-import { Arrow, Box, Calendar, Cross, Leaf, Pin, Printer, Search, Seal, Shield, Store, Truck, Utensils } from '@/components/plus/icons';
+import { categoryHref, industryHref, toLocale, widthOf } from '@/components/plus/helpers';
+import { Arrow, Box, Calendar, Leaf, Pin, Printer, Search, Seal, Shield, Truck } from '@/components/plus/icons';
+import biz from '@/components/plus/business.module.css';
 import home from '@/components/plus/home.module.css';
 import range from '@/components/plus/range.module.css';
 import ui from '@/components/plus/ui.module.css';
@@ -14,7 +12,7 @@ import { commerce } from '@/lib/commerce';
 import { alternates, localePath } from '@/lib/i18n';
 import { legalPath } from '@/lib/links';
 import { site, whatsappLink } from '@/lib/site';
-import { Rich, plainText } from '@/components/plus/Rich';
+import { Rich } from '@/components/plus/Rich';
 
 /** Refresh catalogue data from Odoo every 5 minutes (new products appear without a rebuild). */
 export const revalidate = 300;
@@ -30,9 +28,6 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/plus'>): P
   };
 }
 
-const industryIcons: Record<string, typeof Store> = {
-  'retail-27': Store, 'restaurants-26': Utensils, 'logistics-30': Truck, 'healthcare-31': Cross,
-};
 // Hero still life, split into an empty backdrop plus each product cut out of the 2400×1357 photo (x/y/w/h are
 // their boxes in it), so every roll can float on its own. Back to front: the ribbon covers the paper roll's tail.
 // Arabic has its own mirrored shot with the logos re-set, hence a second set of boxes.
@@ -53,7 +48,9 @@ const heroLayers = {
 };
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
-const stepImages = ['/images/plus/steps/choose.jpg', '/images/plus/steps/send.jpg', '/images/plus/steps/deliver.jpg'];
+// Real photographs (Pexels, free for commercial use): a card terminal printing on a thermal roll, an Awraquna order list
+// sent on WhatsApp (chat set onto the phone screen by scripts/compose-step-whatsapp.py), a van being loaded
+const stepImages = ['/images/plus/steps/choose-photo.jpg', '/images/plus/steps/send-whatsapp.jpg', '/images/plus/steps/deliver-photo.jpg'];
 
 export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
   const lang = toLocale((await params).lang);
@@ -77,14 +74,6 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
     { key: 'badges', href: categoryHref(lang, 'event-badge-14') },
     { key: 'tickets', href: `${localePath(lang, '/contactus')}?type=bulk` },
   ] as const;
-
-  // Best sellers per industry: configured ids first, topped up from the industry if needed
-  const bestSets = industries.map((ind) => {
-    const ids = plusConfig.bestSellers[ind.slug] ?? [];
-    const picked = ids.map((id) => products.find((p) => p.id === id)).filter((p) => !!p);
-    const fill = sortProducts(products.filter((p) => p.industries.includes(ind.slug) && !picked.includes(p)), categories);
-    return { ind, items: [...picked, ...fill], picks: picked.length, total: products.filter((p) => p.industries.includes(ind.slug)).length };
-  });
 
   const heroDir = lang === 'ar' ? 'rtl' : 'ltr';
   const arrow = <Arrow />;
@@ -192,33 +181,38 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
         </div>
       </section>
 
-      {/* ---------- Best sellers ---------- */}
-      <section className={ui.section} aria-labelledby="best-title">
+      {/* ---------- Shop by business area: one photo card per industry, opening the filtered product list ---------- */}
+      <section className={biz.section} aria-labelledby="biz-title">
         <div className={ui.container}>
-          <div className={ui.secHead} data-reveal>
-            <div><h2 id="best-title"><Rich text={h.best.title} /></h2></div>
+          {/* Same heading and card shell as "Explore our product range" above; the industry photo takes the
+              place of the product shot and fades into the card */}
+          <div className={range.head} data-reveal>
+            <div>
+              <p className={range.eyebrow}>{h.business.eyebrow}</p>
+              <h2 id="biz-title">{h.business.titleA}<em>{h.business.titleEm}</em></h2>
+              <p className={range.lead}>{h.business.text}</p>
+            </div>
           </div>
-          <Tabs
-            label={h.best.tabsLabel}
-            idPrefix="best"
-            aside={<Link className={ui.linkArrow} href={localePath(lang, '/shop')}>{h.best.browse} {arrow}</Link>}
-            tabs={bestSets.map(({ ind, items, picks, total }) => {
-              const Icon = industryIcons[ind.slug] ?? Store;
-              return {
-                key: ind.slug,
-                label: t.industryShort[ind.slug] ?? name(ind),
-                count: total,
-                icon: <Icon />,
-                panel: (
-                  <Carousel label={`${plainText(h.best.title)}: ${t.industryShort[ind.slug] ?? name(ind)}`} prevLabel={t.common.prev} nextLabel={t.common.next}>
-                    {items.map((p, i) => (
-                      <ProductCard key={p.id} product={p} categories={categories} lang={lang} flag={i < picks ? t.common.bestSeller : undefined} sizes="(max-width: 760px) 62vw, 300px" />
-                    ))}
-                  </Carousel>
-                ),
-              };
+          <ul className={biz.grid} data-stagger>
+            {industries.map((ind) => {
+              const c = h.business.cards[ind.slug];
+              const img = plusConfig.industryImages[ind.slug];
+              return (
+                <li key={ind.slug} className={biz.card}>
+                  <Link href={industryHref(lang, ind.slug)} className={`${range.link} ${biz.link}`}>
+                    <div className={`${range.copy} ${biz.copy}`}>
+                      <h3>{c?.title ?? name(ind)}</h3>
+                      {c?.text && <p className={range.text}>{c.text}</p>}
+                    </div>
+                    <span className={range.go} aria-hidden="true">{arrow}</span>
+                    <span className={biz.photo} aria-hidden="true">
+                      {img && <Image src={img} alt="" fill sizes="(max-width: 600px) 80vw, (max-width: 1100px) 40vw, 240px" />}
+                    </span>
+                  </Link>
+                </li>
+              );
             })}
-          />
+          </ul>
         </div>
       </section>
 
@@ -235,7 +229,7 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
             {h.order.steps.map((s, i) => (
               <li key={s.title} className={home.step} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
                 <div className={home.stepArt}>
-                  <Image src={stepImages[i]} alt="" fill sizes="(max-width: 980px) 90vw, 400px" />
+                  <Image src={stepImages[i]} alt="" fill sizes="300px" />
                 </div>
                 <div className={home.stepRail} aria-hidden="true"><span className={home.num}>{i + 1}</span></div>
                 <h3>{s.title}</h3>
@@ -249,11 +243,13 @@ export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
               <Image src="/images/plus/industry-logistics.jpg" alt="" fill sizes="(max-width: 980px) 100vw, 420px" />
             </div>
             <div className={home.bulkBody}>
-              <h3>{h.order.bulkTitle}</h3>
-              <p>{h.order.bulkText}</p>
+              <div className={home.bulkText}>
+                <h3>{h.order.bulkTitle}</h3>
+                <p>{h.order.bulkText}</p>
+              </div>
               <div className={home.bulkBtns}>
-                <Link className={`${ui.btn} ${ui.primary}`} href={bulkHref}>{h.order.bulkCta} {arrow}</Link>
-                <a className={`${ui.btn} ${ui.ghost}`} href={whatsappLink(site.plus.whatsapp)} target="_blank" rel="noopener">{h.order.bulkWhatsapp}</a>
+                <Link className={`${ui.btn} ${ui.primary} ${ui.sm}`} href={bulkHref}>{h.order.bulkCta} {arrow}</Link>
+                <a className={`${ui.btn} ${ui.ghost} ${ui.sm}`} href={whatsappLink(site.plus.whatsapp)} target="_blank" rel="noopener">{h.order.bulkWhatsapp}</a>
               </div>
             </div>
           </div>

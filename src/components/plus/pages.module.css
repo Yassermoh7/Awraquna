@@ -78,8 +78,14 @@
 .featuredImg img { object-fit: cover; transition: transform .8s var(--ease); }
 .featured:hover .featuredImg img, .post:hover .postImg img { transform: scale(1.04); }
 .featuredBody h2 a, .post h2 a { color: inherit; text-decoration: none; }
-.featuredBody > a { align-self: flex-start; margin-top: 6px; }
-.featuredBody h2 a:hover, .post h2 a:hover { color: var(--blue-600); }
+.readMore { align-self: flex-start; margin-top: 6px; }
+/* Whole card is the link: the title's link stretches over the card, so a click anywhere opens the article */
+.featured, .post { position: relative; transition: box-shadow .35s var(--ease); }
+.cardLink::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cardLink:focus-visible { outline: none; }
+.featured:has(.cardLink:focus-visible), .post:has(.cardLink:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+.featured:hover h2 a, .post:hover h2 a { color: var(--blue-600); }
+.post:hover { box-shadow: var(--shadow-lg); }
 .featuredBody { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .featuredBody h2 { font-size: clamp(34px, 3.4vw, 50px); line-height: 1.04; }
 .featuredBody p { color: var(--ink-2); font-size: 17px; }

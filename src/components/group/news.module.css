@@ -34,7 +34,13 @@
 .featuredImg img { object-fit: cover; transition: transform .8s var(--ease); }
 .featured:hover .featuredImg img { transform: scale(1.04); }
 .body h2 a { color: inherit; text-decoration: none; }
-.body h2 a:hover { color: var(--fig); }
+/* Whole card is the link: the title's link stretches over the card, so a click anywhere opens the article */
+.featured, .post { position: relative; transition: box-shadow .35s var(--ease); }
+.cardLink::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.cardLink:focus-visible { outline: none; }
+.featured:has(.cardLink:focus-visible), .post:has(.cardLink:focus-visible) { outline: 2px solid var(--fig); outline-offset: 3px; }
+.featured:hover h2 a, .post:hover h2 a { color: var(--fig); }
+.post:hover { box-shadow: 0 1px 0 rgba(29, 26, 27, .06), 0 22px 44px -28px rgba(29, 26, 27, .35); }
 .featuredBody { padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .featuredBody h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.06; }
 .featuredBody p { color: #4a4341; font-size: 17px; line-height: 1.7; }

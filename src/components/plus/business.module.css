@@ -1,0 +1,31 @@
+/* "Shop by business area" on /plus. Heading and card shell come from range.module.css (the product range
+   section above), so the two sections read as one family; this file only lays out the grid and the photo,
+   which sits where the product shot does and fades into the card so the copy stays clean. */
+.section { padding-block: clamp(64px, 8vw, 104px); }
+
+.grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.card { display: flex; }
+.card .link { flex: 1; height: 330px; }
+.link .copy, :global([dir='rtl']) .link .copy { max-width: none; padding-inline-end: 22px; }
+
+/* Photo in the bottom inline-end corner, faded out towards the copy (top) and the arrow (inline start) */
+.photo {
+  position: absolute; z-index: 0; inset-block: 44% 0; inset-inline: 16% 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to bottom, transparent 0%, #000 38%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to bottom, transparent 0%, #000 38%);
+  mask-composite: intersect;
+}
+:global([dir='rtl']) .photo {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 42%), linear-gradient(to bottom, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 42%), linear-gradient(to bottom, transparent 0%, #000 38%);
+}
+.photo img { object-fit: cover; object-position: 60% 50%; transition: transform .7s var(--ease); transform-origin: 70% 100%; }
+:global([dir='rtl']) .photo img { object-position: 40% 50%; transform-origin: 30% 100%; }
+.link:hover .photo img { transform: scale(1.05); }
+
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card .link { height: 300px; }
+}

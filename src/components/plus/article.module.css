@@ -18,20 +18,56 @@
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: clamp(32px, 6vw, 96px); padding-block: 64px 24px; align-items: start; }
 .body { max-width: 720px; }
-.body section + section { margin-top: 36px; }
+.body > * + * { margin-top: 36px; }
 .body h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; margin-bottom: 12px; }
 .body p { font-size: 18px; line-height: 1.8; color: var(--ink-2); }
 .body p + p { margin-top: 16px; }
-.body section:first-child p:first-child { font-size: 20px; color: var(--ink); }
+.body section:first-of-type p:first-of-type { font-size: 20px; color: var(--ink); }
 .body ul { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
 .body li { position: relative; padding-inline-start: 26px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.body li b { font-weight: 600; color: var(--ink); }
 .body li::before { content: ''; position: absolute; inset-inline-start: 4px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--blue-50); }
 
 .cta {
   margin-top: 48px; display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap;
   padding: 26px 30px; border-radius: var(--radius-card); background: var(--bg-2); border: 1px solid var(--line);
 }
-.cta h2 { font-size: clamp(22px, 2vw, 27px); margin-bottom: 4px; }
+.cta h2 { font-size: clamp(22px, 2vw, 27px); margin-bottom: 4px; text-wrap: balance; }
+.cta > div:first-child { flex: 1 1 320px; }
+.ctaBtns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Summary callout at the top of the article */
+.summary {
+  display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px; border-radius: var(--radius-card);
+  background: var(--blue-50); border: 1px solid var(--blue-100);
+}
+.summaryIco { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; }
+.summaryIco svg { width: 18px; height: 18px; }
+.summary strong { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.body .summary p { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+
+/* Three highlight tiles */
+.body .facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+.facts li { display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: var(--radius-input); background: var(--bg-2); border-top: 2px solid var(--blue); }
+.facts li::before { display: none; }
+.factKey { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+:global([dir='rtl']) .factKey { letter-spacing: 0; font-size: 13px; }
+.facts strong { font-family: var(--font-serif); font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+:global([dir='rtl']) .facts strong { font-size: 19px; line-height: 1.45; }
+.facts li > span:last-child { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+
+/* Common questions: native disclosure, one row per question */
+.faq { display: grid; border-top: 1px solid var(--line); margin-top: 8px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; list-style: none;
+  font-size: 17px; font-weight: 600; color: var(--ink);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 400; line-height: 1; color: var(--blue); transition: transform .25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--blue-600); }
+.body .faq p { font-size: 16.5px; line-height: 1.7; padding-bottom: 18px; margin-top: -4px; }
 .cta p { font-size: 15px; color: var(--muted); line-height: 1.5; }
 
 .side { position: sticky; top: 110px; display: grid; gap: 14px; padding-top: 6px; }
@@ -51,6 +87,9 @@
   .side { position: static; grid-template-columns: auto 1fr; align-items: center; border-top: 1px solid var(--line); padding-top: 24px; }
   .share { grid-auto-flow: column; justify-content: start; }
   .side > a { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .body .facts { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .coverInner { padding-block: 96px 36px; }

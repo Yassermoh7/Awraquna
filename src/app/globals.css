@@ -50,6 +50,12 @@ html[dir='rtl'] {
   --font-serif: var(--font-arabic), serif;
 }
 
+/* Arabic letters rise and fall much further than the Latin display face, so the tight
+   line heights the English headings use (≈1.0) make wrapped Arabic lines collide.
+   This sets a safe floor for every heading in Arabic; it outranks a plain module rule
+   such as `.whyIntro h2` but not a page's own `[dir='rtl'] .x h2` override. */
+html[dir='rtl'] body :is(h1, h2, h3, h4) { line-height: 1.4; }
+
 body {
   font-family: var(--font-sans);
   color: var(--ink);

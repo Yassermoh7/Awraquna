@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { toLocale } from '@/components/plus/helpers';
-import { Arrow } from '@/components/plus/icons';
+import { Arrow, Check } from '@/components/plus/icons';
 import article from '@/components/plus/article.module.css';
 import pages from '@/components/plus/pages.module.css';
 import ui from '@/components/plus/ui.module.css';
@@ -13,9 +13,10 @@ import { site } from '@/lib/site';
 import { Rich } from '@/components/plus/Rich';
 
 /**
- * One news article, opened from its picture or title on the news page (/blog). Laid out like
- * the original Odoo blog post: cover photo with the title on it, a meta line, the article body,
- * share links, then the other updates.
+ * One news article, opened from its card on the news page (/blog). Cover photo with the title on it
+ * and a meta line, then the article in the site's own style: a summary callout, the body, three
+ * highlight tiles, common questions, next steps and a closing call to action; share links alongside,
+ * then the other updates.
  */
 export function generateStaticParams() {
   return plusConfig.newsSlugs.map((slug) => ({ slug }));
@@ -65,7 +66,8 @@ export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blo
           <h1>{post.title}</h1>
           <p className={article.subtitle}>{post.text}</p>
           <p className={article.meta}>
-            <span>{b.by}</span><span aria-hidden="true">·</span><span>{post.date}</span><span aria-hidden="true">·</span><span>{b.readTime}</span>
+            <span>{b.by}</span><span aria-hidden="true">·</span><span>{post.date}</span><span aria-hidden="true">·</span><span>{post.read}</span>
+            <span aria-hidden="true">·</span><span>{post.focus}</span>
           </p>
         </div>
       </header>
@@ -73,20 +75,61 @@ export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blo
       {/* ---------- Body ---------- */}
       <div className={`${ui.container} ${article.layout}`}>
         <div className={article.body}>
+          <aside className={article.summary}>
+            <span className={article.summaryIco} aria-hidden="true"><Check /></span>
+            <div>
+              <strong>{post.summary.title}</strong>
+              <p>{post.summary.text}</p>
+            </div>
+          </aside>
+
           {post.body.map((section, k) => (
             <section key={k}>
               {section.h && <h2>{section.h}</h2>}
               {section.p?.map((para) => <p key={para}>{para}</p>)}
               {section.list && <ul>{section.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+              {section.points && <ul>{section.points.map((pt) => <li key={pt.b}><b>{pt.b}:</b> {pt.t}</li>)}</ul>}
             </section>
           ))}
 
+          <ul className={article.facts} role="list">
+            {post.facts.map((f) => (
+              <li key={f.v}>
+                <span className={article.factKey}>{f.k}</span>
+                <strong>{f.v}</strong>
+                <span>{f.d}</span>
+              </li>
+            ))}
+          </ul>
+
+          {post.faq.length > 0 && (
+            <section>
+              <h2>{b.faqTitle}</h2>
+              <div className={article.faq}>
+                {post.faq.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section>
+            <h2>{b.nextTitle}</h2>
+            <p>{post.next}</p>
+          </section>
+
           <aside className={article.cta}>
             <div>
-              <h2>{b.ctaTitle}</h2>
+              <h2>{post.cta}</h2>
               <p>{b.ctaText}</p>
             </div>
-            <Link className={`${ui.btn} ${ui.primary}`} href={localePath(lang, '/contactus')}>{b.ctaButton} <Arrow /></Link>
+            <div className={article.ctaBtns}>
+              <Link className={`${ui.btn} ${ui.primary}`} href={localePath(lang, '/contactus')}>{b.ctaButton} <Arrow /></Link>
+              <Link className={`${ui.btn} ${ui.ghost}`} href={localePath(lang, '/shop')}>{b.ctaShop}</Link>
+            </div>
           </aside>
         </div>
 
@@ -112,14 +155,14 @@ export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blo
           <div className={pages.posts}>
             {others.map(({ p, j }, k) => (
               <article key={p.title} className={pages.post} data-reveal data-reveal-delay={String(k + 1)}>
-                <Link className={pages.postImg} href={href(j)} tabIndex={-1} aria-hidden="true">
+                <div className={pages.postImg}>
                   <Image src={plusConfig.newsImages[j]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" />
-                </Link>
+                </div>
                 <div className={pages.postBody}>
                   <div className={pages.postMeta}><span className={pages.tag}>{p.tag}</span><span>{p.date}</span></div>
-                  <h2><Link href={href(j)}>{p.title}</Link></h2>
+                  <h2><Link className={pages.cardLink} href={href(j)}>{p.title}</Link></h2>
                   <p>{p.text}</p>
-                  <span className={pages.postFoot}>{b.update} · {b.readTime}</span>
+                  <span className={pages.postFoot}>{b.update} · {p.read}</span>
                 </div>
               </article>
             ))}

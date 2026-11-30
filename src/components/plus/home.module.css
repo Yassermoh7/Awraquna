@@ -81,16 +81,19 @@
 
 /* ---------- How ordering works ---------- */
 .centerHead { justify-content: center; text-align: center; }
+/* auto margins centre the heading block even when ui.secHead's space-between loads after this file */
+.centerHead > div { margin-inline: auto; }
 .centerHead p { margin-inline: auto; }
 .centerHead h2 { margin-inline: auto; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: step; }
 .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .stepArt {
-  position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; background: #fff;
+  position: relative; width: min(100%, 300px); aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; background: #fff;
   box-shadow: var(--shadow); transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
 .step:hover .stepArt { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.stepArt img { object-fit: contain; padding: 6%; }
+.stepArt img { object-fit: cover; transition: transform .8s var(--ease); }
+.step:hover .stepArt img { transform: scale(1.04); }
 /* Numbered rail: a line joins the steps, the number sits on it */
 .stepRail { position: relative; width: 100%; height: 56px; display: grid; place-items: center; margin-block: 10px 4px; }
 .stepRail::before { content: ''; position: absolute; top: 50%; inset-inline: -15px; height: 2px; background: linear-gradient(90deg, var(--blue-200), var(--blue)); transform-origin: left; }
@@ -109,17 +112,20 @@
   .step[data-pending]:not([data-shown]) .stepRail::before { transform: scaleX(0); }
 }
 
+/* Bulk / multi-branch prompt: a compact strip (photo, a short pitch, two small buttons) so it supports the steps above
+   rather than outweighing them */
 .bulk {
-  margin-top: 64px; display: grid; grid-template-columns: 380px 1fr; align-items: stretch; border-radius: var(--radius-card); overflow: hidden;
-  background: #fff; box-shadow: var(--shadow);
+  margin: 56px auto 0; max-width: 1040px; display: grid; grid-template-columns: 200px 1fr; align-items: stretch;
+  border-radius: var(--radius-card); overflow: hidden; background: #fff; box-shadow: var(--shadow);
 }
-.bulkPhoto { position: relative; min-height: 240px; }
+.bulkPhoto { position: relative; min-height: 132px; }
 .bulkPhoto img { object-fit: cover; }
-.bulkBody { padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; }
-.bulk h3 { font-family: var(--font-serif); font-size: 34px; font-weight: 600; line-height: 1.08; margin-bottom: 10px; }
-:global([dir='rtl']) .bulk h3 { font-size: 26px; line-height: 1.4; }
-.bulk p { color: var(--muted); font-size: 16.5px; max-width: 36em; }
-.bulkBtns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.bulkBody { padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; }
+.bulkText { flex: 1 1 300px; min-width: 0; }
+.bulk h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.15; margin-bottom: 4px; }
+:global([dir='rtl']) .bulk h3 { font-size: 20px; line-height: 1.45; }
+.bulk p { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.bulkBtns { display: flex; gap: 10px; flex-wrap: wrap; flex: none; }
 
 /* ---------- Why ---------- */
 .whyGrid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
@@ -212,7 +218,7 @@
   .stepRail { display: none; }
   .step h3 { margin-top: 18px; }
   .bulk { grid-template-columns: 1fr; }
-  .bulkPhoto { min-height: 200px; }
+  .bulkPhoto { min-height: 150px; }
   .sister { grid-template-columns: auto 1fr; }
   .sisterCta { grid-column: 1 / -1; justify-self: start; }
 }
@@ -227,9 +233,8 @@
   .trustStrip span { display: none; }
   .why { grid-template-columns: 1fr; }
   .whyIco { margin-bottom: 22px; }
-  .bulkBody { padding: 28px 22px; }
-  .bulk h3 { font-size: 28px; }
-  .bulkBtns { flex-direction: column; }
+  .bulkBody { padding: 20px; }
+  .bulkBtns { flex-direction: column; width: 100%; }
   .bulkBtns a { width: 100%; }
   .logoTile { height: 52px; }
   .logoTile img { transform: scale(.68); }
