@@ -26,9 +26,9 @@ export const plusConfig = {
     'healthcare-31': '/images/plus/business/healthcare.jpg',
   } as Record<string, string>,
   /** Pictures for the news posts, in the order the posts appear in the copy (used by /blog and the group /news page). */
-  newsImages: ['/images/plus/news/growth-counter.jpg', '/images/plus/news/stock-logistics.jpg', '/images/plus/news/bpa-rolls.jpg', '/images/plus/news/fleet-supplies.jpg'],
+  newsImages: ['/images/plus/news/growth-counter.jpg', '/images/plus/news/fleet-supplies.jpg', '/images/plus/news/bpa-rolls.jpg', '/images/plus/news/stock-logistics.jpg'],
   /** Wide (3:1) crops of the same pictures, shown on phones where the news cards turn into banners; null = no wide crop. */
-  newsImagesWide: [null, '/images/plus/news/stock-logistics-wide.jpg', '/images/plus/news/bpa-rolls-wide.jpg', '/images/plus/news/fleet-supplies-wide.jpg'] as (string | null)[],
+  newsImagesWide: [null, '/images/plus/news/fleet-supplies-wide.jpg', '/images/plus/news/bpa-rolls-wide.jpg', '/images/plus/news/stock-logistics-wide.jpg'] as (string | null)[],
   /** URL slugs of the news posts (/blog/<slug>), same order as the posts; shared by both languages. */
   newsSlugs: ['operational-growth-ksa', 'enhanced-stock-availability', 'bpa-free-certification', 'expanded-delivery-fleet'],
   /** Client logos for "Trusted by businesses across Saudi Arabia" (public/images/clients), shown as one continuous scrolling line (the two groups are joined in order). */
