@@ -48,9 +48,9 @@ const heroLayers = {
 };
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
-// A card terminal printing on a thermal roll (Pexels), an Awraquna order sent on WhatsApp (chat set onto the client's
+// The Awraquna Plus shop on a tablet beside rolls and a ribbon, an Awraquna order sent on WhatsApp (chat set onto the client's
 // phone shot by scripts/compose-step-whatsapp.py), and the Awraquna Plus van (same photo as About)
-const stepImages = ['/images/plus/steps/choose-photo.jpg', '/images/plus/steps/send-order-chat.jpg', '/images/plus/about/awraquna-van.jpg'];
+const stepImages = ['/images/plus/steps/choose-products.jpg', '/images/plus/steps/send-order-chat.jpg', '/images/plus/about/awraquna-van.jpg'];
 
 export default async function PlusHome({ params }: PageProps<'/[lang]/plus'>) {
   const lang = toLocale((await params).lang);
