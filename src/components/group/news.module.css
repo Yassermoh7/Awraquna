@@ -71,3 +71,6 @@
 @media (max-width: 860px) {
   .head { padding-top: calc(64px + 40px); }
 }
+@media (max-width: 600px) {
+  .postImg[data-wide] { aspect-ratio: 3 / 1; } /* the card shows the wide banner crop on phones (NewsPicture) */
+}

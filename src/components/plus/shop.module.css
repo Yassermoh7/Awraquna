@@ -111,6 +111,9 @@
 .thumb:hover { opacity: 1; }
 .thumb[aria-pressed='true'] { border-color: var(--ink); opacity: 1; }
 .thumb img { object-fit: cover; }
+/* Product photos can't be saved or copied: clicks and right-clicks land on the frame, not the image (no "Save image"/"Copy image"); see ProductGallery. */
+.gallery img { pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+.gallery { -webkit-touch-callout: none; }
 .productInfo { padding-top: 8px; }
 .typeTag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--blue-50); color: var(--blue-600); font-size: 13px; font-weight: 600; text-decoration: none; }
 .typeTag:hover { background: var(--blue-100); }

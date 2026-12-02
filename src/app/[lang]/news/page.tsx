@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import NewsPicture from '@/components/plus/NewsPicture';
 import { GroupFooter, GroupTopBar } from '@/components/group/GroupChrome';
 import styles from '@/components/group/news.module.css';
 import { groupChrome, groupNews } from '@/content/group';
@@ -66,7 +67,7 @@ export default async function GroupNewsPage({ params }: PageProps<'/[lang]/news'
           <div className={styles.posts}>
             {rest.map((post, i) => (
               <article key={post.title} className={styles.post} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
-                <div className={styles.postImg}><Image src={images[i + 1]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" /></div>
+                <div className={styles.postImg} data-wide={plusConfig.newsImagesWide[i + 1] ? '' : undefined}><NewsPicture src={images[i + 1]} swapSrc={plusConfig.newsImagesWide[i + 1]} media="(max-width: 600px)" sizes="(max-width: 980px) 100vw, 400px" /></div>
                 <div className={styles.postBody}>
                   <div className={styles.meta}><span className={styles.tag}>{post.tag}</span><span>{post.date}</span></div>
                   <h2><Link className={styles.cardLink} href={postHref(i + 1)}>{post.title}</Link></h2>

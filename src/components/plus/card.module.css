@@ -16,6 +16,9 @@
   transform: scale(1.04); transform-origin: 50% 20%; transition: transform .8s var(--ease);
 }
 .card:hover .media img { transform: scale(1.08); }
+/* Product photos can't be saved or copied: right-click and long-press land on the link, not the image (no "Save image"/"Copy image"), and the photo can't be dragged out. */
+.media img { pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+.media { -webkit-touch-callout: none; }
 
 .flag {
   position: absolute; top: 14px; inset-inline-end: 14px; z-index: 1; pointer-events: none; background: var(--ink); color: #fff;

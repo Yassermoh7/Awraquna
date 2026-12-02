@@ -26,7 +26,9 @@ export const plusConfig = {
     'healthcare-31': '/images/plus/business/healthcare.jpg',
   } as Record<string, string>,
   /** Pictures for the news posts, in the order the posts appear in the copy (used by /blog and the group /news page). */
-  newsImages: ['/images/plus/news/growth-counter.jpg', '/images/plus/news/stock.jpg', '/images/plus/news/bpa.jpg', '/images/plus/news/fleet.jpg'],
+  newsImages: ['/images/plus/news/growth-counter.jpg', '/images/plus/news/stock-logistics.jpg', '/images/plus/news/bpa-rolls.jpg', '/images/plus/news/fleet-supplies.jpg'],
+  /** Wide (3:1) crops of the same pictures, shown on phones where the news cards turn into banners; null = no wide crop. */
+  newsImagesWide: [null, '/images/plus/news/stock-logistics-wide.jpg', '/images/plus/news/bpa-rolls-wide.jpg', '/images/plus/news/fleet-supplies-wide.jpg'] as (string | null)[],
   /** URL slugs of the news posts (/blog/<slug>), same order as the posts; shared by both languages. */
   newsSlugs: ['operational-growth-ksa', 'enhanced-stock-availability', 'bpa-free-certification', 'expanded-delivery-fleet'],
   /** Client logos for "Trusted by businesses across Saudi Arabia" (public/images/clients), shown as one continuous scrolling line (the two groups are joined in order). */
@@ -445,7 +447,7 @@ const en = {
       { title: 'Repeatable reordering support', text: 'Standardized specifications simplify procurement and ensure consistent quality across branches.' },
       { title: 'Clear expectations', text: 'Straightforward communication and defined options, so your operations teams know exactly what to expect.' },
     ],
-    howImageAlt: 'A warehouse team member checking stock on a tablet between shelves of supplies',
+    howImageAlt: 'Thermal paper rolls, label rolls, a ribbon and a blue price labeler on a light backdrop',
     serveEyebrow: 'Where we serve',
     serveTitleA: 'Serving businesses across the ',
     serveTitleEm: 'Kingdom',
@@ -1066,7 +1068,7 @@ const ar: PlusCopy = {
       { title: 'دعم إعادة الطلب المتكرر', text: 'مواصفات موحّدة تبسّط المشتريات وتضمن جودة ثابتة في جميع الفروع.' },
       { title: 'توقعات واضحة', text: 'تواصل مباشر وخيارات محددة، ليعرف فريق التشغيل لديك ما يمكن توقعه بالضبط.' },
     ],
-    howImageAlt: 'موظفة في المستودع تراجع المخزون على جهاز لوحي بين رفوف المستلزمات',
+    howImageAlt: 'لفات ورق حراري ولفات ملصقات وشريط طباعة وآلة تسعير زرقاء على خلفية فاتحة',
     serveEyebrow: 'أين نخدم',
     serveTitleA: 'نخدم الشركات في جميع أنحاء ',
     serveTitleEm: 'المملكة',

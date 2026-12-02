@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import NewsPicture from '@/components/plus/NewsPicture';
 import { notFound } from 'next/navigation';
 import { toLocale } from '@/components/plus/helpers';
 import { Arrow, Check } from '@/components/plus/icons';
@@ -54,7 +54,7 @@ export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blo
     <article>
       {/* ---------- Cover: photo with the title on it ---------- */}
       <header className={article.cover}>
-        <Image className={article.coverImg} src={plusConfig.newsImages[i]} alt="" fill preload sizes="100vw" />
+        <NewsPicture className={article.coverImg} src={plusConfig.newsImages[i]} swapSrc={plusConfig.newsImagesWide[i]} media="(min-width: 701px)" preload sizes="100vw" />
         <div className={`${ui.container} ${article.coverInner}`}>
           <nav className={article.crumbs} aria-label={t.common.breadcrumb}>
             <ol>
@@ -155,8 +155,8 @@ export default async function NewsArticlePage({ params }: PageProps<'/[lang]/blo
           <div className={pages.posts}>
             {others.map(({ p, j }, k) => (
               <article key={p.title} className={pages.post} data-reveal data-reveal-delay={String(k + 1)}>
-                <div className={pages.postImg}>
-                  <Image src={plusConfig.newsImages[j]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" />
+                <div className={pages.postImg} data-wide={plusConfig.newsImagesWide[j] ? '' : undefined}>
+                  <NewsPicture src={plusConfig.newsImages[j]} swapSrc={plusConfig.newsImagesWide[j]} media="(max-width: 600px)" sizes="(max-width: 980px) 100vw, 400px" />
                 </div>
                 <div className={pages.postBody}>
                   <div className={pages.postMeta}><span className={pages.tag}>{p.tag}</span><span>{p.date}</span></div>

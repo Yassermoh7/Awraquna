@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
   const a = t.about;
   const highlightIcons = [Calendar, Box, Printer, Shield];
   const differentIcons = [Layers, ClipboardCheck, Headset];
-  const storyImages = ['/images/plus/pos-counter.jpg', '/images/plus/industry-logistics.jpg', '/images/plus/industry-retail.png'];
+  const storyImages = ['/images/plus/about/story-counter.jpg', '/images/plus/industry-logistics.jpg', '/images/plus/industry-retail.png'];
 
   return (
     <>
@@ -110,7 +110,7 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about-us'
 
           <div className={`${work.row} ${work.rowFlip}`} aria-labelledby="how-title">
             <div className={work.photo} data-reveal="fade">
-              <Image src="/images/plus/about/stock-check.jpg" alt={a.howImageAlt} fill sizes="(max-width: 980px) 100vw, 420px" />
+              <Image src="/images/plus/hero-still.jpg" alt={a.howImageAlt} fill sizes="(max-width: 980px) 100vw, 420px" />
             </div>
             <div className={work.copy} data-reveal="right">
               <h2 id="how-title"><Rich text={a.howTitle} /></h2>

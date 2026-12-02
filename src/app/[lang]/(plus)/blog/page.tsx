@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import NewsPicture from '@/components/plus/NewsPicture';
 import { toLocale } from '@/components/plus/helpers';
 import { Arrow } from '@/components/plus/icons';
 import pages from '@/components/plus/pages.module.css';
@@ -54,8 +55,8 @@ export default async function NewsPage({ params }: PageProps<'/[lang]/blog'>) {
         <div className={pages.posts}>
           {rest.map((post, i) => (
             <article key={post.title} className={pages.post} data-reveal data-reveal-delay={String(Math.min(i + 1, 6))}>
-              <div className={pages.postImg}>
-                <Image src={postImages[i + 1]} alt="" fill sizes="(max-width: 980px) 100vw, 400px" />
+              <div className={pages.postImg} data-wide={plusConfig.newsImagesWide[i + 1] ? '' : undefined}>
+                <NewsPicture src={postImages[i + 1]} swapSrc={plusConfig.newsImagesWide[i + 1]} media="(max-width: 600px)" sizes="(max-width: 980px) 100vw, 400px" />
               </div>
               <div className={pages.postBody}>
                 <div className={pages.postMeta}><span className={pages.tag}>{post.tag}</span><span>{post.date}</span></div>
